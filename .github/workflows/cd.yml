@@ -2,12 +2,19 @@ name: CD
 
 # Deploys to the machine that runs the containers.
 #
+# Triggered by *CI finishing successfully* rather than by the push itself:
+# the images only exist in GHCR once CI has built and pushed them, so pulling
+# on a raw push would race (and fail on the very first run, when no image has
+# ever been published).
+#
 # The deploy job runs on a SELF-HOSTED runner labelled `docker-host` (your
 # laptop), because the stack has to come up where Docker Desktop lives. It is
 # gated behind the repository variable DEPLOY_ENABLED so the workflow stays
 # cleanly "skipped" until that runner exists - see scripts/register-runner.ps1.
 on:
-  push:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
 
@@ -18,10 +25,17 @@ concurrency:
 jobs:
   deploy:
     name: Spin up containers
-    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    if: >
+      vars.DEPLOY_ENABLED == 'true' &&
+      (github.event_name == 'workflow_dispatch' ||
+       github.event.workflow_run.conclusion == 'success')
     runs-on: [self-hosted, docker-host]
     steps:
+      # Check out exactly the commit CI built and published images for, so the
+      # compose file can never disagree with the images being pulled.
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       # backend/.env is git-ignored, so a fresh checkout has none - the
       # container would boot with an empty Gemini key and the placeholder JWT
