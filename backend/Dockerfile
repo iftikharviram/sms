@@ -11,8 +11,9 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 # Install deps first so source edits don't bust the pip layer.
+# Retries/timeout: a single stalled PyPI read otherwise fails the whole build.
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --retries 8 --timeout 60 -r requirements.txt
 
 # Application source. .dockerignore keeps .venv/, tests/ and *.log out.
 COPY . .

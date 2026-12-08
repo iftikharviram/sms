@@ -31,6 +31,10 @@ services:
       retries: 20
 
   backend:
+    # Built and pushed by CI on GitHub's runners (fast PyPI/npm there); the
+    # laptop pulls the pre-built image instead of compiling it on a slow link.
+    # `build:` is kept so `docker compose up --build` still works locally.
+    image: ghcr.io/iftikharviram/sms-backend:latest
     build: ./backend
     ports:
       - "8001:8000"
@@ -57,6 +61,7 @@ services:
     restart: unless-stopped
 
   frontend:
+    image: ghcr.io/iftikharviram/sms-frontend:latest
     build:
       context: ./frontend
       args:

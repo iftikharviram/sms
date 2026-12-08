@@ -23,10 +23,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Rebuilds only the images whose source changed (layer cache makes the
-      # unchanged ones a no-op) and restarts the stack in place.
+      # backend/.env is git-ignored, so a fresh checkout has none - the
+      # container would boot with an empty Gemini key and the placeholder JWT
+      # secret. Rebuild it from the repository secrets before compose reads it.
+      # Everything else (DATABASE_URL, PUBLIC_BASE_URL, UPLOAD_DIR) is supplied
+      # by docker-compose.yml, which overrides env_file.
+      - name: Materialise backend/.env
+        shell: bash
+        env:
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: |
+          cat > backend/.env <<EOF
+          SECRET_KEY=$SECRET_KEY
+          GOOGLE_API_KEY=$GOOGLE_API_KEY
+          EOF
+          chmod 600 backend/.env
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # Images are built by CI on GitHub's runners - this machine's link to
+      # PyPI/npm is far too slow to compile them here.
+      - name: docker compose pull
+        run: docker compose pull
+
       - name: docker compose up
-        run: docker compose up -d --build
+        run: docker compose up -d --no-build
 
       - name: Wait for the API to answer /health
         shell: bash

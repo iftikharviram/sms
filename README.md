@@ -10,6 +10,7 @@ A full-stack School Management System with a **FastAPI** backend, **Next.js** fr
 - [Project Structure](#project-structure)
 - [Setup & Installation](#setup--installation)
 - [Running the Application](#running-the-application)
+- [Docker & CI/CD](#docker--cicd)
 - [Default Login Credentials](#default-login-credentials)
 - [Modules & Features](#modules--features)
 - [API Documentation](#api-documentation)
@@ -121,6 +122,75 @@ npm run dev
 ```
 
 The frontend runs at `http://localhost:3000`.
+
+---
+
+## Docker & CI/CD
+
+The whole stack also runs in containers, and every push is built and tested by
+GitHub Actions.
+
+### Run it with Docker
+
+```bash
+docker compose up --build
+```
+
+| Service   | Container port | Host URL              |
+|-----------|----------------|-----------------------|
+| Frontend  | 3000           | http://localhost:3001 |
+| Backend   | 8000           | http://localhost:8001 |
+| Postgres  | 5432           | localhost:5433        |
+
+Host ports are offset from the dev servers (`3000` / `8000` / `5432`) so the
+container stack and `npm run dev` / `uvicorn --reload` can run side by side.
+
+The database is seeded with the demo school and logins **the first time only**
+— on later restarts the seed is skipped, because `backend/seed.py` truncates
+every table before inserting.
+
+Data survives restarts in the `pgdata` and `uploads` volumes. Start over with:
+
+```bash
+docker compose down -v   # deletes the database volume
+```
+
+### CI — every push
+
+`.github/workflows/ci.yml` runs three jobs in parallel:
+
+1. **Backend tests** — `pytest tests` against a throwaway PostgreSQL 18
+   service container, seeded first with `seed.py`.
+2. **Frontend** — `npx tsc --noEmit`, `npm run lint`, `npm run build`.
+3. **Docker images** — builds both Dockerfiles, so a broken `Dockerfile` or
+   `.dockerignore` is caught before it reaches your machine.
+
+### CD — every push to `main`
+
+`.github/workflows/cd.yml` runs `docker compose up -d --build` on a
+**self-hosted runner** on this machine — GitHub's cloud runners cannot reach
+your laptop's Docker.
+
+One-time setup:
+
+```powershell
+# from an elevated PowerShell, so the runner starts with Windows
+.\scripts\register-runner.ps1 -InstallService
+```
+
+The repository variable `DEPLOY_ENABLED` must be `true`
+(Settings → Secrets and variables → Actions → Variables). While it is absent
+the deploy job reports as *skipped* instead of waiting forever for a runner.
+
+Each push then rebuilds only what changed, restarts the stack, and verifies
+`http://localhost:8001/health`.
+
+### Secrets
+
+`backend/.env` is git-ignored and holds `DATABASE_URL`, `SECRET_KEY` and
+`GOOGLE_API_KEY`. Compose reads it when present and carries on without it
+(`required: false`), so a fresh clone starts cleanly — only the AI assistant
+stays disabled until the key is supplied.
 
 ---
 
