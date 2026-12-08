@@ -62,9 +62,11 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       # Images are built by CI on GitHub's runners - this machine's link to
-      # PyPI/npm is far too slow to compile them here.
+      # PyPI/npm is far too slow to compile them here. Only the app images are
+      # pulled: postgres:18-alpine is already local and re-pulling it just
+      # risks Docker Hub rate limits.
       - name: docker compose pull
-        run: docker compose pull
+        run: docker compose pull backend frontend
 
       - name: docker compose up
         run: docker compose up -d --no-build

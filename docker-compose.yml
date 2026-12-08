@@ -23,7 +23,11 @@ services:
     ports:
       - "5433:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      # Postgres 18+ stores data in /var/lib/postgresql/<major>/docker and its
+      # entrypoint REFUSES to boot if anything is mounted at the legacy
+      # /var/lib/postgresql/data path ("unused mount/volume"). Mount the
+      # parent instead - data still lands inside this volume.
+      - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d sms_db"]
       interval: 5s
