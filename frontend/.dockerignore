@@ -1,0 +1,18 @@
+# Build context hygiene: node_modules alone is ~1GB and would be re-uploaded
+# on every `docker compose build`.
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Dev logs and the mobile-audit harness (screenshots are large binaries).
+*.log
+audit/shots/
+audit/*.json
+
+# Not needed inside the image.
+Dockerfile
+.dockerignore

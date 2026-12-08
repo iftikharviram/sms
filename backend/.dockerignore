@@ -1,0 +1,26 @@
+# Never ship the local venv or secrets into the image.
+.venv/
+venv/
+.env
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Local run artefacts / logs / test output.
+*.log
+suite_out/
+_clean_orphans.py
+_suite_out.txt
+token.txt
+*.json
+*.pdf
+alembic/versions/__pycache__/
+
+# Tests don't belong in the runtime image (CI runs them from the checkout).
+tests/
+test_*.py
+
+# Docker's own files.
+Dockerfile
+.dockerignore

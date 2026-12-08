@@ -1,0 +1,60 @@
+# --- Secrets -----------------------------------------------------------------
+# backend/.env holds DATABASE_URL, SECRET_KEY and GOOGLE_API_KEY.
+.env
+.env.*
+!.env.example
+
+# --- Python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- Node / Next.js ----------------------------------------------------------
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Local run artefacts -----------------------------------------------------
+*.log
+suite_out/
+uploads/
+att_report.json
+*_resp.json
+*_report.json
+exam_results.json
+fee_invoices.json
+login_resp.json
+
+# Screenshots from the mobile-audit harness (large binaries).
+frontend/audit/shots/
+
+# Stale local backups. backend.zip literally contains backend/.env (database
+# password + Google API key) and the .dump holds real student rows - neither
+# may ever reach a public repository.
+backend.zip
+*.zip
+backups/
+
+# Upload-validation debris from earlier manual tests (referenced by nothing).
+evil.txt
+test_logo2.png
+
+# --- Docker ------------------------------------------------------------------
+pgdata/
+
+# --- Editors / OS ------------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# backend/.git belongs to a separate, unrelated repository - never embed it.
+backend/.git

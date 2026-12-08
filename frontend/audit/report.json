@@ -1,0 +1,4946 @@
+{
+  "scanned": 95,
+  "brokenCount": 0,
+  "results": [
+    {
+      "route": "/accounts",
+      "title": "IDs & Passwords",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/admission-fees",
+      "title": "Admission Fee Status",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[900px]",
+          "right": 883,
+          "w": 866,
+          "text": "StudentClassAdmittedInvoicedPaidOutstandingCl"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 883,
+          "w": 866,
+          "text": "StudentClassAdmittedInvoicedPaidOutstandingCl"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 883,
+          "w": 866,
+          "text": "StudentClassAdmittedInvoicedPaidOutstandingCl"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 883,
+          "w": 866,
+          "text": "hamza iftikharGVHS001-2026-00001--Rs 00 invoi"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 883,
+          "w": 866,
+          "text": "hamza iftikharGVHS001-2026-00001--Rs 00 invoi"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-3",
+          "right": 883,
+          "w": 120,
+          "text": "no-invoices"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/admission-inquiries",
+      "title": "Admission Inquiries",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[860px]",
+          "right": 880,
+          "w": 863,
+          "text": "StudentGuardianContactInterested ClassInquiry"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 880,
+          "w": 863,
+          "text": "StudentGuardianContactInterested ClassInquiry"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 880,
+          "w": 863,
+          "text": "StudentGuardianContactInterested ClassInquiry"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 880,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 880,
+          "w": 863,
+          "text": "No inquiries match - record the first one to "
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-12 text-center text-sm text-gray-400",
+          "right": 880,
+          "w": 863,
+          "text": "No inquiries match - record the first one to "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/admissions/new",
+      "title": "New Student Admission",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/admissions",
+      "title": "Student Admissions",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[840px]",
+          "right": 881,
+          "w": 864,
+          "text": "ApplicantAdmission NoFather / GuardianClassAp"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 881,
+          "w": 864,
+          "text": "ApplicantAdmission NoFather / GuardianClassAp"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 881,
+          "w": 864,
+          "text": "ApplicantAdmission NoFather / GuardianClassAp"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 881,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 881,
+          "w": 864,
+          "text": "No applications match - start a new admission"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-12 text-center text-sm text-gray-400",
+          "right": 881,
+          "w": 864,
+          "text": "No applications match - start a new admission"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/admissions/1",
+      "title": "School Management System",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/allocations",
+      "title": "Class & Section Allocation",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/announcements",
+      "title": "Communication",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/appointments",
+      "title": "Appointments",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/approvals",
+      "title": "Financial Approvals",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 977,
+          "w": 960,
+          "text": "SubmittedRequestTypeAmountRequested byStatusD"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 977,
+          "w": 960,
+          "text": "SubmittedRequestTypeAmountRequested byStatusD"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 977,
+          "w": 960,
+          "text": "SubmittedRequestTypeAmountRequested byStatusD"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 977,
+          "w": 960,
+          "text": "No pending approval requests"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-sm text-gray-500",
+          "right": 977,
+          "w": 960,
+          "text": "No pending approval requests"
+        },
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/attendance/leave",
+      "title": "Leave Applications",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/attendance",
+      "title": "Daily Attendance",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/attendance/penalties",
+      "title": "Student Penalties",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full text-sm min-w-[800px]",
+          "right": 857,
+          "w": 840,
+          "text": "StudentTypeReasonAmountStatusDateActionsNo pe"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "StudentTypeReasonAmountStatusDateActions"
+        },
+        {
+          "tag": "TR",
+          "cls": "text-left text-gray-500 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "StudentTypeReasonAmountStatusDateActions"
+        },
+        {
+          "tag": "TH",
+          "cls": "px-4 py-2 font-medium text-right",
+          "right": 857,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "No penalties"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "No penalties"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/attendance-overview",
+      "title": "Attendance Overview",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[760px]",
+          "right": 857,
+          "w": 840,
+          "text": "SectionDaysPresentAbsentLateLeaveRateNo atten"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "SectionDaysPresentAbsentLateLeaveRate"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "SectionDaysPresentAbsentLateLeaveRate"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 857,
+          "w": 840,
+          "text": "No attendance was marked in 2026-12"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-12 text-center text-sm text-gray-400",
+          "right": 857,
+          "w": 840,
+          "text": "No attendance was marked in 2026-12"
+        },
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/award-sheets",
+      "title": "Award Sheets",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[860px] text-sm",
+          "right": 1075,
+          "w": 1058,
+          "text": "SubjectSectionTeacherMarksStatusSubmittedVeri"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b text-xs text-gray-500 uppercase",
+          "right": 1075,
+          "w": 1058,
+          "text": "SubjectSectionTeacherMarksStatusSubmittedVeri"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1075,
+          "w": 1058,
+          "text": "SubjectSectionTeacherMarksStatusSubmittedVeri"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-5 py-3",
+          "right": 1075,
+          "w": 120,
+          "text": "Action"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 1075,
+          "w": 1058,
+          "text": "MathematicsAunassigned2/2draft--EnglishAunass"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1075,
+          "w": 1058,
+          "text": "MathematicsAunassigned2/2draft--"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/bank",
+      "title": "Bank Management",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/cash-book",
+      "title": "Cash Book",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 975,
+          "w": 958,
+          "text": "DateDescriptionCategoryMethodInOutBalanceOpen"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 975,
+          "w": 958,
+          "text": "DateDescriptionCategoryMethodInOutBalance"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 975,
+          "w": 958,
+          "text": "DateDescriptionCategoryMethodInOutBalance"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 975,
+          "w": 958,
+          "text": "Opening balanceRs 46,50005/12/2026Fee collect"
+        },
+        {
+          "tag": "TR",
+          "cls": "bg-gray-50/60",
+          "right": 975,
+          "w": 958,
+          "text": "Opening balanceRs 46,500"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-2 text-sm text-right font-medium",
+          "right": 975,
+          "w": 120,
+          "text": "Rs 46,500"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/classes",
+      "title": "Classes",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/dashboard",
+      "title": "Dashboard",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/date-sheet",
+      "title": "Date Sheet",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/employees",
+      "title": "Employee Management",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full text-sm",
+          "right": 857,
+          "w": 840,
+          "text": "IDNameGenderPhoneStatusJoinedActionsTCH001Ahm"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "IDNameGenderPhoneStatusJoinedActions"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "IDNameGenderPhoneStatusJoinedActions"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-4 py-3 font-medium text-gray-500 uppercase text-xs",
+          "right": 857,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 857,
+          "w": 840,
+          "text": "TCH001Ahmed Hassanmale0300-1111111active01/09"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 857,
+          "w": 840,
+          "text": "TCH001Ahmed Hassanmale0300-1111111active01/09"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/exams",
+      "title": "Exams",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/exams/1/award",
+      "title": "Mid Term 2025 — Award Sheets",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full text-sm",
+          "right": 1002,
+          "w": 961,
+          "text": "RankStudentSectionMarks%GradeStatus1Mariam No"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1002,
+          "w": 961,
+          "text": "RankStudentSectionMarks%GradeStatus"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1002,
+          "w": 961,
+          "text": "RankStudentSectionMarks%GradeStatus"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-4 py-2",
+          "right": 1002,
+          "w": 120,
+          "text": ""
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1002,
+          "w": 961,
+          "text": "1Mariam Noor-448/60074.67%B+FAILOverride2Hass"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1002,
+          "w": 961,
+          "text": "1Mariam Noor-448/60074.67%B+FAILOverride"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/exams/1",
+      "title": "Mid Term 2025",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/expenses",
+      "title": "Expense Management",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1231,
+          "w": 1214,
+          "text": "DateCategoryDescriptionPaid toMethodAmountEnt"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1231,
+          "w": 1214,
+          "text": "DateCategoryDescriptionPaid toMethodAmountEnt"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1231,
+          "w": 1214,
+          "text": "DateCategoryDescriptionPaid toMethodAmountEnt"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1231,
+          "w": 1214,
+          "text": "08/11/2026Electricityelectricity bill paid-ca"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1231,
+          "w": 1214,
+          "text": "08/11/2026Electricityelectricity bill paid-ca"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-3 text-right",
+          "right": 1231,
+          "w": 120,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/families",
+      "title": "Families",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/families/policies",
+      "title": "Sibling Concession Policies",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 858,
+          "w": 841,
+          "text": "NameApplies ToChild PositionConcessionSession"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 858,
+          "w": 841,
+          "text": "NameApplies ToChild PositionConcessionSession"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 858,
+          "w": 841,
+          "text": "NameApplies ToChild PositionConcessionSession"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 858,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 858,
+          "w": 841,
+          "text": "No policies yet. Create one, e.g. \"Second Chi"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-12 text-center text-gray-400",
+          "right": 858,
+          "w": 841,
+          "text": "No policies yet. Create one, e.g. \"Second Chi"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/families/1",
+      "title": "iftikhar hussain",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/fee-defaulters",
+      "title": "Fee Defaulters & Recovery",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1248,
+          "w": 1231,
+          "text": "StudentClassOutstandingOpen invoicesUnpaid mo"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-3 text-right",
+          "right": 1248,
+          "w": 179,
+          "text": "Follow-up"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex justify-end gap-2",
+          "right": 1236,
+          "w": 155,
+          "text": "Follow-up"
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:out",
+          "right": 1188,
+          "w": 107,
+          "text": "Follow-up"
+        },
+        {
+          "tag": "svg",
+          "cls": "",
+          "right": 1111,
+          "w": 16,
+          "text": ""
+        },
+        {
+          "tag": "path",
+          "cls": "",
+          "right": 1106,
+          "w": 4,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/fees/challans",
+      "title": "Fee Challans (PSID)",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1440,
+          "w": 1423,
+          "text": "ChallanPSIDStudentClassAmountPaidBalanceDueSt"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1440,
+          "w": 1423,
+          "text": "ChallanPSIDStudentClassAmountPaidBalanceDueSt"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1440,
+          "w": 1423,
+          "text": "ChallanPSIDStudentClassAmountPaidBalanceDueSt"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1440,
+          "w": 1423,
+          "text": "CHL-1-202612-0001001261200000002Sara Khan2025"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1440,
+          "w": 1423,
+          "text": "CHL-1-202612-0001001261200000002Sara Khan2025"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-4 text-right",
+          "right": 1440,
+          "w": 261,
+          "text": "SIM"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/fees/ledger",
+      "title": "Student Fee Ledger",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/fees",
+      "title": "Fee Management",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1081,
+          "w": 1064,
+          "text": "InvoiceStudentAmountPaidBalanceDue DateStatus"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1081,
+          "w": 1064,
+          "text": "InvoiceStudentAmountPaidBalanceDue DateStatus"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1081,
+          "w": 1064,
+          "text": "InvoiceStudentAmountPaidBalanceDue DateStatus"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1081,
+          "w": 1064,
+          "text": "INV-STORE-12Sara KhanRs 2,000Rs 0Rs 2,00008/1"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1081,
+          "w": 1064,
+          "text": "INV-STORE-12Sara KhanRs 2,000Rs 0Rs 2,00008/1"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-4 text-right",
+          "right": 1081,
+          "w": 153,
+          "text": "X"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/fees/setup",
+      "title": "Fee Setup",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/final-results",
+      "title": "Final Results",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/finance",
+      "title": "Income & Expenses",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/financial-documents",
+      "title": "Financial Documents",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 977,
+          "w": 960,
+          "text": "DateTypeTitleCategoryAmountFileAdded byOpenNo"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 977,
+          "w": 960,
+          "text": "DateTypeTitleCategoryAmountFileAdded byOpen"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 977,
+          "w": 960,
+          "text": "DateTypeTitleCategoryAmountFileAdded byOpen"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 977,
+          "w": 960,
+          "text": "No documents yet - attach a receipt from Expe"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-sm text-gray-500",
+          "right": 977,
+          "w": 960,
+          "text": "No documents yet - attach a receipt from Expe"
+        },
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/financial-reports",
+      "title": "Financial Reports",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/front-desk",
+      "title": "Front Desk - Visitors",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[820px]",
+          "right": 886,
+          "w": 869,
+          "text": "VisitorPurposeTo SeeIn / OutStatusActionsAli "
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 886,
+          "w": 869,
+          "text": "VisitorPurposeTo SeeIn / OutStatusActions"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 886,
+          "w": 869,
+          "text": "VisitorPurposeTo SeeIn / OutStatusActions"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 886,
+          "w": 194,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 886,
+          "w": 869,
+          "text": "Ali Hussain03004567897meeting with principalp"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 886,
+          "w": 869,
+          "text": "Ali Hussain03004567897meeting with principalp"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/grading-policies",
+      "title": "Grading Policies",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/homework",
+      "title": "Homework",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full text-sm",
+          "right": 1110,
+          "w": 1093,
+          "text": "SubjectHomeworkClassTeacherAssignedDueStatusA"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 1110,
+          "w": 1093,
+          "text": "SubjectHomeworkClassTeacherAssignedDueStatusA"
+        },
+        {
+          "tag": "TR",
+          "cls": "text-left text-gray-500 border-b",
+          "right": 1110,
+          "w": 1093,
+          "text": "SubjectHomeworkClassTeacherAssignedDueStatusA"
+        },
+        {
+          "tag": "TH",
+          "cls": "px-6 py-3 font-medium text-right",
+          "right": 1110,
+          "w": 152,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "right": 1110,
+          "w": 1093,
+          "text": "Physicsnewton laws of motionClass 9 - AAhmed "
+        },
+        {
+          "tag": "TR",
+          "cls": "border-b last:border-0 hover:bg-gray-50",
+          "right": 1110,
+          "w": 1093,
+          "text": "Physicsnewton laws of motionClass 9 - AAhmed "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/id-cards",
+      "title": "Student ID Cards",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/income",
+      "title": "Income Management",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 977,
+          "w": 960,
+          "text": "DateCategoryDescriptionMethodReferenceAmountR"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 977,
+          "w": 960,
+          "text": "DateCategoryDescriptionMethodReferenceAmountR"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 977,
+          "w": 960,
+          "text": "DateCategoryDescriptionMethodReferenceAmountR"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 977,
+          "w": 960,
+          "text": "No other income recorded for this filter"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-sm text-gray-500",
+          "right": 977,
+          "w": 960,
+          "text": "No other income recorded for this filter"
+        },
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/inventory",
+      "title": "Inventory",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[760px] text-sm",
+          "right": 916,
+          "w": 883,
+          "text": "ItemCategoryIn stockSale priceStock valueStat"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 916,
+          "w": 883,
+          "text": "ItemCategoryIn stockSale priceStock valueStat"
+        },
+        {
+          "tag": "TR",
+          "cls": "text-left text-xs font-medium text-gray-500 uppercase border-b",
+          "right": 916,
+          "w": 883,
+          "text": "ItemCategoryIn stockSale priceStock valueStat"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 916,
+          "w": 883,
+          "text": "uniform fulllarge size bonanazaUniform197 200"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 916,
+          "w": 883,
+          "text": "uniform fulllarge size bonanazaUniform197 200"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-center justify-end gap-1",
+          "right": 904,
+          "w": 128,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/leave-management",
+      "title": "Leave Management",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/leaving-certificates",
+      "title": "Leaving Certificates",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[960px]",
+          "right": 857,
+          "w": 840,
+          "text": "StudentLeavingLast classDuesPropertyStatusAct"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "StudentLeavingLast classDuesPropertyStatusAct"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "StudentLeavingLast classDuesPropertyStatusAct"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 857,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 857,
+          "w": 840,
+          "text": "No withdrawals yet"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-12 text-center text-sm text-gray-400",
+          "right": 857,
+          "w": 840,
+          "text": "No withdrawals yet"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/lesson-plans",
+      "title": "Lesson Planning",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/library/fines",
+      "title": "Fines",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 857,
+          "w": 840,
+          "text": "BookBorrowerAmountReasonStatusRecorded ByActi"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "BookBorrowerAmountReasonStatusRecorded ByActi"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "BookBorrowerAmountReasonStatusRecorded ByActi"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 857,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 857,
+          "w": 840,
+          "text": "No fines in this view - late returns raise th"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-gray-400",
+          "right": 857,
+          "w": 840,
+          "text": "No fines in this view - late returns raise th"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/library/issue",
+      "title": "Issue & Returns",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 857,
+          "w": 840,
+          "text": "BookBorrowerIssuedDueReturnedStatusActionsNo "
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "BookBorrowerIssuedDueReturnedStatusActions"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "BookBorrowerIssuedDueReturnedStatusActions"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 857,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 857,
+          "w": 840,
+          "text": "No loans match this filter - issue a book to "
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-gray-400",
+          "right": 857,
+          "w": 840,
+          "text": "No loans match this filter - issue a book to "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/library/overdue",
+      "title": "Overdue Books",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/library",
+      "title": "Book Catalog",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/marks-monitor",
+      "title": "Marks Monitoring",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[880px] text-sm",
+          "right": 1448,
+          "w": 1431,
+          "text": "ExamClassWindowSheetsVerifiedSubmittedDraftCo"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b text-xs text-gray-500 uppercase",
+          "right": 1448,
+          "w": 1431,
+          "text": "ExamClassWindowSheetsVerifiedSubmittedDraftCo"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1448,
+          "w": 1431,
+          "text": "ExamClassWindowSheetsVerifiedSubmittedDraftCo"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-5 py-3",
+          "right": 1448,
+          "w": 120,
+          "text": ""
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 1448,
+          "w": 1431,
+          "text": "Mid Term 2025Class 1013/08/2026 - 18/08/20260"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1448,
+          "w": 1431,
+          "text": "Mid Term 2025Class 1013/08/2026 - 18/08/20260"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/my-classes",
+      "title": "My Classes & Students",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/myexams",
+      "title": "My Results",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/myexams/2",
+      "title": "School Management System",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/notices",
+      "title": "Notifications",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/paper-generator",
+      "title": "Paper Generator",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full text-sm",
+          "right": 857,
+          "w": 840,
+          "text": "TitleClass · SubjectChaptersDrawMarksCreatedN"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "TitleClass · SubjectChaptersDrawMarksCreated"
+        },
+        {
+          "tag": "TR",
+          "cls": "text-left text-gray-500 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "TitleClass · SubjectChaptersDrawMarksCreated"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "No papers yet - configure one above and press"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "No papers yet - configure one above and press"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-4 py-8 text-center text-gray-400",
+          "right": 857,
+          "w": 840,
+          "text": "No papers yet - configure one above and press"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/parent-inquiries",
+      "title": "Parent Inquiries",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/parents",
+      "title": "Parents & Guardians",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/payroll",
+      "title": "Salary & Payroll",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1097,
+          "w": 1080,
+          "text": "PeriodStatusEmployeesGrossDeductionsNetPaidAp"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1097,
+          "w": 1080,
+          "text": "PeriodStatusEmployeesGrossDeductionsNetPaidAp"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1097,
+          "w": 1080,
+          "text": "PeriodStatusEmployeesGrossDeductionsNetPaidAp"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1097,
+          "w": 1080,
+          "text": "No payroll run for this month yet - calculate"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-sm text-gray-500",
+          "right": 1097,
+          "w": 1080,
+          "text": "No payroll run for this month yet - calculate"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-left px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 977,
+          "w": 120,
+          "text": "Approved by"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/performance",
+      "title": "Student Performance",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full text-sm",
+          "right": 1005,
+          "w": 988,
+          "text": "StudentClassAttendanceExam AverageHomeworkPen"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 1005,
+          "w": 988,
+          "text": "StudentClassAttendanceExam AverageHomeworkPen"
+        },
+        {
+          "tag": "TR",
+          "cls": "text-left text-gray-500 border-b",
+          "right": 1005,
+          "w": 988,
+          "text": "StudentClassAttendanceExam AverageHomeworkPen"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "right": 1005,
+          "w": 988,
+          "text": "Ali Ahmed2025-6A-1001Class 6 - A100%0/53 abse"
+        },
+        {
+          "tag": "TR",
+          "cls": "border-b last:border-0 hover:bg-gray-50",
+          "right": 1005,
+          "w": 988,
+          "text": "Ali Ahmed2025-6A-1001Class 6 - A100%0/53 abse"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-4 py-2.5 text-right",
+          "right": 1005,
+          "w": 120,
+          "text": "Open"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/phone-calls",
+      "title": "Phone Calls",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/platform/billing",
+      "title": "You don't have access to this page",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/platform/payments",
+      "title": "You don't have access to this page",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/platform/subscriptions",
+      "title": "You don't have access to this page",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/platform/support",
+      "title": "You don't have access to this page",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/platform/users",
+      "title": "You don't have access to this page",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/portals",
+      "title": "Portals",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/profile",
+      "title": "My Profile",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/promotions",
+      "title": "Student Promotions",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/question-bank",
+      "title": "Question Bank",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full text-sm",
+          "right": 1147,
+          "w": 1106,
+          "text": "ChapterTypeQuestionDifficultyMarksStatuschapt"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 1147,
+          "w": 1106,
+          "text": "ChapterTypeQuestionDifficultyMarksStatus"
+        },
+        {
+          "tag": "TR",
+          "cls": "text-left text-gray-500 border-b",
+          "right": 1147,
+          "w": 1106,
+          "text": "ChapterTypeQuestionDifficultyMarksStatus"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "right": 1147,
+          "w": 1106,
+          "text": "chapter 2 NetworksClass 10 · Computer Science"
+        },
+        {
+          "tag": "TR",
+          "cls": "border-b last:border-0 hover:bg-gray-50 align-top",
+          "right": 1147,
+          "w": 1106,
+          "text": "chapter 2 NetworksClass 10 · Computer Science"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-4 py-2.5 text-right whitespace-nowrap",
+          "right": 1147,
+          "w": 126,
+          "text": "Edit Delete"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/registrar-reports",
+      "title": "Admission Reports",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[720px]",
+          "right": 1040,
+          "w": 1023,
+          "text": "Admission NumberStudent IdNameGenderClassSect"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b print:table-header-group",
+          "right": 1040,
+          "w": 1023,
+          "text": "Admission NumberStudent IdNameGenderClassSect"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1040,
+          "w": 1023,
+          "text": "Admission NumberStudent IdNameGenderClassSect"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 1040,
+          "w": 1023,
+          "text": "GVHS001-2025-000012025-6A-1001Ali AhmedmaleCl"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1040,
+          "w": 1023,
+          "text": "GVHS001-2025-000012025-6A-1001Ali AhmedmaleCl"
+        },
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/report-cards",
+      "title": "Report Cards",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/reports",
+      "title": "Reports",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/result-approval",
+      "title": "Result Approval",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/result-compilation",
+      "title": "Result Compilation",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/risk-alerts",
+      "title": "AI Risk Alerts",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/salary",
+      "title": "My Salary & Payslips",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/schools",
+      "title": "You don't have access to this page",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/settings",
+      "title": "Settings",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/staff",
+      "title": "Staff Accounts",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[720px]",
+          "right": 832,
+          "w": 815,
+          "text": "PersonUsernameAssigned rolesStatusActionsSupe"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 832,
+          "w": 815,
+          "text": "PersonUsernameAssigned rolesStatusActions"
+        },
+        {
+          "tag": "TR",
+          "cls": "text-left text-xs font-medium text-gray-500 uppercase",
+          "right": 832,
+          "w": 815,
+          "text": "PersonUsernameAssigned rolesStatusActions"
+        },
+        {
+          "tag": "TH",
+          "cls": "px-4 py-3 text-right",
+          "right": 832,
+          "w": 196,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 832,
+          "w": 815,
+          "text": "Super Adminadmin@greenvalley.eduadmin★ AdminA"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 832,
+          "w": 815,
+          "text": "Super Adminadmin@greenvalley.eduadmin★ AdminA"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/student-documents",
+      "title": "Student Documents",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/student-search",
+      "title": "Student Search",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/students",
+      "title": "Students",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/students/1",
+      "title": "Ali Ahmed",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/subjects",
+      "title": "Subjects",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/teachers",
+      "title": "Teachers",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[900px]",
+          "right": 1337,
+          "w": 1320,
+          "text": "IDNameGenderPhoneWhatsAppQualificationExperie"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1337,
+          "w": 1320,
+          "text": "IDNameGenderPhoneWhatsAppQualificationExperie"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1337,
+          "w": 1320,
+          "text": "IDNameGenderPhoneWhatsAppQualificationExperie"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 1337,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1337,
+          "w": 1320,
+          "text": "TCH001Ahmed Hassanmale0300-1111111---Rs. 0act"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1337,
+          "w": 1320,
+          "text": "TCH001Ahmed Hassanmale0300-1111111---Rs. 0act"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/timetable",
+      "title": "Timetable",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[900px] border-collapse",
+          "right": 1109,
+          "w": 1092,
+          "text": "Class TimetablePeriod 108:00 – 08:40Period 20"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "",
+          "right": 1109,
+          "w": 1091,
+          "text": "Class TimetablePeriod 108:00 – 08:40Period 20"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1109,
+          "w": 1091,
+          "text": "Class TimetablePeriod 108:00 – 08:40Period 20"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "",
+          "right": 1109,
+          "w": 1091,
+          "text": "MondayBreakTuesdayBreakWednesdayBreakThursday"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex gap-2",
+          "right": 865,
+          "w": 702,
+          "text": "Add Entry Clear Check Setup Generate Swap Val"
+        },
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/transactions",
+      "title": "Financial Transactions",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1221,
+          "w": 1204,
+          "text": "DateDescriptionAccountCategorySourceIn / OutA"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1221,
+          "w": 1204,
+          "text": "DateDescriptionAccountCategorySourceIn / OutA"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1221,
+          "w": 1204,
+          "text": "DateDescriptionAccountCategorySourceIn / OutA"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1221,
+          "w": 1204,
+          "text": "05/12/2026Fee collection INV-1-1-15-1-onceCas"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1221,
+          "w": 1204,
+          "text": "05/12/2026Fee collection INV-1-1-15-1-onceCas"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 975,
+          "w": 120,
+          "text": "Amount"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/transfers",
+      "title": "Student Transfers",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full min-w-[900px]",
+          "right": 857,
+          "w": 840,
+          "text": "StudentTypeFromToEffectiveStatusActionsNo tra"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "StudentTypeFromToEffectiveStatusActions"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "StudentTypeFromToEffectiveStatusActions"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 857,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y divide-gray-100",
+          "right": 857,
+          "w": 840,
+          "text": "No transfers yet"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-12 text-center text-sm text-gray-400",
+          "right": 857,
+          "w": 840,
+          "text": "No transfers yet"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/transport/attendance",
+      "title": "Bus Attendance",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/transport/drivers",
+      "title": "Drivers",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 857,
+          "w": 840,
+          "text": "DriverPhoneLicenseExperienceVehicleStatusActi"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 857,
+          "w": 840,
+          "text": "DriverPhoneLicenseExperienceVehicleStatusActi"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 857,
+          "w": 840,
+          "text": "DriverPhoneLicenseExperienceVehicleStatusActi"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 857,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 857,
+          "w": 840,
+          "text": "No drivers yet. Add a driver and link them to"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-gray-400",
+          "right": 857,
+          "w": 840,
+          "text": "No drivers yet. Add a driver and link them to"
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/transport/fees",
+      "title": "Transport Fees",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1105,
+          "w": 1088,
+          "text": "StudentClassRoute / StopVehicleModeMonthly Fe"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1105,
+          "w": 1088,
+          "text": "StudentClassRoute / StopVehicleModeMonthly Fe"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1105,
+          "w": 1088,
+          "text": "StudentClassRoute / StopVehicleModeMonthly Fe"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1105,
+          "w": 1088,
+          "text": "No students are on transport yet - assign a r"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-gray-400",
+          "right": 1105,
+          "w": 1088,
+          "text": "No students are on transport yet - assign a r"
+        },
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/transport/maintenance",
+      "title": "Vehicle Maintenance",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1097,
+          "w": 1080,
+          "text": "VehicleWorkCostService DateNext DueVendorStat"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1097,
+          "w": 1080,
+          "text": "VehicleWorkCostService DateNext DueVendorStat"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1097,
+          "w": 1080,
+          "text": "VehicleWorkCostService DateNext DueVendorStat"
+        },
+        {
+          "tag": "TH",
+          "cls": "text-right px-6 py-3 text-xs font-medium text-gray-500 uppercase",
+          "right": 1097,
+          "w": 120,
+          "text": "Actions"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1097,
+          "w": 1080,
+          "text": "No maintenance records yet."
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-10 text-center text-gray-400",
+          "right": 1097,
+          "w": 1080,
+          "text": "No maintenance records yet."
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/transport",
+      "title": "School Transport",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "DIV",
+          "cls": "fixed top-0 right-0 z-[55] h-full w-full sm:w-[560px] lg:w-[71vw] xl:w-[76vw] 2xl:w-[82vw]",
+          "right": 780,
+          "w": 390,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "px-4 py-3 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-start justify-b",
+          "right": 780,
+          "w": 389,
+          "text": "School AI Assistant Read-only · answers from "
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex-1 min-h-0 overflow-y-auto px-4 py-4 space-y-3 bg-gray-50",
+          "right": 780,
+          "w": 389,
+          "text": "Hi, admin!Ask me anything about this school's"
+        },
+        {
+          "tag": "DIV",
+          "cls": "border-t border-gray-200 bg-white p-3 shrink-0",
+          "right": 780,
+          "w": 389,
+          "text": "Read-only assistant · Enter to send · Shift+E"
+        },
+        {
+          "tag": "DIV",
+          "cls": "flex items-end gap-2",
+          "right": 768,
+          "w": 365,
+          "text": ""
+        },
+        {
+          "tag": "BUTTON",
+          "cls": "shrink-0 rounded-lg bg-blue-600 p-2.5 text-white hover:bg-blue-700 disabled:opacity-50 dis",
+          "right": 768,
+          "w": 36,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    },
+    {
+      "route": "/vouchers",
+      "title": "Vouchers & Receipts",
+      "vw": 390,
+      "doc": 390,
+      "overflow": 0,
+      "bad": [
+        {
+          "tag": "TABLE",
+          "cls": "w-full",
+          "right": 1025,
+          "w": 1008,
+          "text": "VoucherStudentClassDue dateAmountPaidStatusAc"
+        },
+        {
+          "tag": "THEAD",
+          "cls": "bg-gray-50 border-b",
+          "right": 1025,
+          "w": 1008,
+          "text": "VoucherStudentClassDue dateAmountPaidStatusAc"
+        },
+        {
+          "tag": "TR",
+          "cls": "",
+          "right": 1025,
+          "w": 1008,
+          "text": "VoucherStudentClassDue dateAmountPaidStatusAc"
+        },
+        {
+          "tag": "TBODY",
+          "cls": "divide-y",
+          "right": 1025,
+          "w": 1008,
+          "text": "CHL-1-202612-0001PSID 001261200000002Sara Kha"
+        },
+        {
+          "tag": "TR",
+          "cls": "hover:bg-gray-50",
+          "right": 1025,
+          "w": 1008,
+          "text": "CHL-1-202612-0001PSID 001261200000002Sara Kha"
+        },
+        {
+          "tag": "TD",
+          "cls": "px-6 py-3 text-right",
+          "right": 1025,
+          "w": 120,
+          "text": ""
+        }
+      ],
+      "bodyText": "SMS\nDashboard\nNotifications\nStudents\nFamilies\nTeachers\nEmplo"
+    }
+  ]
+}

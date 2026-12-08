@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f9fafb;
+  --foreground: #111827;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/*
+ * The right-hand pane publishes `--pane-*` variables (see lib/theme.ts) that
+ * follow the hue of the sidebar button which opened the page. Page headings
+ * pick the colour up here so every screen announces itself in its own hue.
+ */
+[data-page-theme] h1 {
+  color: var(--pane-title, #111827);
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Mobile-first corrections
+ * ---------------------------------------------------------------------------
+ * Tailwind v4 emits its utilities into a cascade layer, and unlayered rules
+ * always beat layered ones - so these plain rules below override utility
+ * classes. Every one of them is therefore scoped to a small-screen media
+ * query and to a narrow selector, so desktop rendering is untouched.
+ */
+
+/*
+ * iOS Safari zooms the whole viewport when a focused field renders under
+ * 16px (our inputs are `text-sm` = 14px). The page then jumps and the user
+ * has to pinch back out. Force form controls to 16px on phones only.
+ * Checkboxes/radios are excluded - their size is deliberate.
+ */
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/*
+ * Table cells hold14-20px text links ("Open", student names). On a phone the
+ * tappable area is the text itself, which is far below the 40px minimum, so
+ * give links inside scrollable tables a touch-sized box below `sm`. Desktop
+ * density is untouched (the rule is scoped to the small-screen query).
+ */
+@media (max-width: 640px) {
+  .overflow-x-auto table td a,
+  .overflow-x-auto table th a {
+    display: inline-block;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+  }
+}
+
+/*
+ * Horizontal-scroll tables: a scrollable table with no minimum width squeezes
+ * every column until the text wraps character-by-character. `min-width:
+ * max-content` is the floor that stops the crush while still letting a short
+ * table fill its container (`w-full` wins when the content is narrower).
+ *
+ * Cells keep a sane wrap point instead of running to infinity, which is what
+ * a plain `max-content` on the table alone would do.
+ */
+@media (max-width: 1024px) {
+  .overflow-x-auto > table {
+    min-width: max-content;
+  }
+  .overflow-x-auto > table th,
+  .overflow-x-auto > table td {
+    min-width: 7.5rem;
+    /* A 100-word note would otherwise stretch its column across three phone
+       screens; cap the contribution so long text wraps instead. */
+    max-width: 20rem;
+    white-space: normal;
+    /* `px-6` (24px a side) per cell is a third of a phone screen spent on
+       gutters. Halve it below the desktop breakpoint. */
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}

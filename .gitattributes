@@ -1,0 +1,23 @@
+# The containers run Linux and GitHub's runners run Linux, so anything a
+# POSIX shell or the Actions runner parses must stay LF even when git checks
+# the repo out on Windows (core.autocrlf=true would otherwise inject CR).
+*   text=auto
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Dockerfile text eol=lf
+
+# Windows-only helper scripts are happier with CRLF.
+*.ps1 text eol=crlf
+
+# Never touch binaries.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary

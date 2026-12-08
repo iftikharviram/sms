@@ -1,0 +1,402 @@
+
+== 1. roles & scoping ==
+PASS - bad password rejected | 401
+PASS - registrar profile 200 | {"email":"registrar1@gvhs.edu","username":"registrar1","first_name":"Rida","last_name":"Registrar","phone":null,"id":219,"is_active":true,"is_superuser":false,"role_id":7,"role":{"name":"Registrar","d
+PASS - role is Registrar | {'name': 'Registrar', 'description': 'Admissions, student records, class allocation, transfers and certificates', 'id': 7, 'created_at': '2026-11-10T00:18:20.029650-08:00', 'updated_at': '2026-11-10T00:18:20.029650-08:00', 'permissions': [{'name': 'View Dashboard', 'codename': 'view_dashboard', 'des
+PASS - registrar cannot open the school registry -> 403 
+PASS - registrar has no user management -> 403 
+PASS - principal role is Principal | {'name': 'Principal', 'description': 'Read-only financial overview plus approval powers', 'id': 6, 'created_at': '2026-11-09T20:30:42.285153-08:00', 'updated_at': '2026-11-09T20:30:42.285153-08:00', 'permissions': [{'name': 'View Dashboard', 'codename': 'view_dashboard', 'description': None, 'id': 1
+PASS - admin role is Admin | {'name': 'Admin', 'description': 'Full access', 'id': 1, 'created_at': '2026-09-11T21:03:38.629539-07:00', 'updated_at': '2026-09-11T21:03:38.629539-07:00', 'permissions': [{'name': 'View Dashboard', 'codename': 'view_dashboard', 'description': None, 'id': 1, 'created_at': '2026-09-11T21:03:38.62168
+PASS - registrar can read the dashboard 
+PASS - principal can read the dashboard 
+
+== 2. dashboard KPIs ==
+PASS - dashboard 200 | {"total_students":25,"new_admissions_this_month":0,"pending_inquiries":0,"applications_pending":0,"documents_pending":0,"awaiting_allocation":1,"withdrawn_students":0,"recent_students":[{"id":25,"stud
+PASS - baseline totals are the seeded school | (25, 25)
+PASS - no inquiry pending at baseline | 0
+PASS - no application open at baseline | 0
+PASS - no document pending at baseline | 0
+PASS - one student is still awaiting a section | 1
+PASS - nobody withdrawn at baseline | 0
+PASS - recent students listed | 6
+PASS - recent inquiries listed 
+PASS - approval config exposed | {'admission_requires_approval': False}
+PASS - dashboard KPIs match the database (baseline) | {'total_students': 25, 'new_admissions_this_month': 0, 'pending_inquiries': 0, 'applications_pending': 0, 'documents_pending': 0, 'awaiting_allocation': 1, 'withdrawn_students': 0}
+
+== 3. admission inquiries ==
+PASS - inquiry list starts empty | []
+PASS - inquiry recorded | {"student_name":"Reg Prospect One","guardian_name":"Reg Prospect Father","contact_number":"0300-7770100","interested_class_id":1,"interested_class_name":"Class 6","previous_school":"Sunrise Public School","inquiry_date":"2026-11-11","source
+PASS - interested class resolved to its name | Class 6
+PASS - tenant stamped on the inquiry | 1
+PASS - second inquiry recorded | {"student_name":"Reg Prospect Two","guardian_name":"Reg Prospect Two Father","contact_number":"0300-7770101","interested_class_id":null,"interested_class_name":null,"previous_school":null,"inquiry_dat
+PASS - inquiry with a foreign class -> 404 | {"detail":"Class not found"}
+PASS - unknown inquiry -> 404 | 404
+PASS - status updated to contacted | {"student_name":"Reg Prospect One","guardian_name":"Reg Prospect Father","contact_number":"0300-7770100","interested_class_id":1,"interested_class_name":"Class 6","previous_school":"Sunrise Public Sch
+PASS - unknown status refused -> 400 | 400
+PASS - status filter works | [{"student_name":"Reg Prospect One","guardian_name":"Reg Prospect Father","contact_number":"0300-7770100","interested_class_id":1,"interested_class_name":"Class
+PASS - phone search works | 1
+PASS - date window filter works | 2
+PASS - dashboard KPIs match the database (one inquiry pending) | {'total_students': 25, 'new_admissions_this_month': 0, 'pending_inquiries': 2, 'applications_pending': 0, 'documents_pending': 0, 'awaiting_allocation': 1, 'withdrawn_students': 0}
+PASS - inquiry converts into an application | {"student_name":"Reg Prospect Two","guardian_name":"Reg Prospect Two Father","contact_number":"0300-7770101","interested_class_id":null,"interested_class_name":null,"previous_school":null,"inquiry_date":"2026-11-11","source":"Walk-in","rema
+PASS - converted status recorded | {'student_name': 'Reg Prospect Two', 'guardian_name': 'Reg Prospect Two Father', 'contact_number': '0300-7770101', 'interested_class_id': None, 'interested_class_name': None, 'previous_school': None, 'inquiry_date': '2026-11-11', 'source': 'Walk-in', 'remarks': None, 'status': 'converted', 'id': 17,
+PASS - double convert refused -> 409 | {"detail":"This inquiry already produced an application"}
+PASS - dashboard KPIs match the database (converted inquiry) | {'total_students': 25, 'new_admissions_this_month': 0, 'pending_inquiries': 1, 'applications_pending': 1, 'documents_pending': 0, 'awaiting_allocation': 1, 'withdrawn_students': 0}
+
+== 4. new student admission (5 steps) ==
+PASS - step 1-3 draft created | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religion":"Islam","photo":null,"previous_school":"Little Stars School","previous_class":"Class 5","father_name":"Rafiq Mainkid","father_phone":"030
+PASS - application starts as draft | draft
+PASS - application is tenant scoped | 1
+PASS - academic year defaulted to the current session | 1
+PASS - application readable | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religio
+PASS - application search by name | [{"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religi
+PASS - review before submit refused -> 409 | {"detail":"Cannot move a draft application to under review"}
+PASS - approve before submit refused -> 409 | {"detail":"Cannot move a draft application to approved"}
+PASS - enroll before approval refused -> 409 | {"detail":"Cannot move a draft application to enrolled"}
+PASS - step 1-3 editable while open | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religion":"Islam","photo":null,"previous_school
+PASS - edit kept | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religio
+PASS - wrong file type refused -> 400 | {"detail":"Invalid file type. Allowed: .gif, .jpeg, .jpg, .pdf, .png, .webp"}
+PASS - empty file refused -> 400 | {"detail":"Empty file"}
+PASS - birth certificate uploaded | {"id":15,"student_id":null,"admission_id":41,"document_type":"birth_certificate","document_url":"/uploads/admissions/1/3ddd2e51732f475795f9cfd7bb6b2b99.pdf","file_name":"birth.pdf","status":"pending","verified_by":null,"verified_at":null,"c
+PASS - photo uploaded | {"id":16,"student_id":null,"admission_id":41,"document_type":"student_photo","document_url":"/uploads/admissions/1/63b9aad3192d4d9794d385235b63c1b9.png","file_name":"photo.png","status":"pending","verified_by":null,"verified_at":null,"creat
+PASS - two documents pending on the application | 2
+PASS - dashboard KPIs match the database (two documents pending) | {'total_students': 25, 'new_admissions_this_month': 0, 'pending_inquiries': 1, 'applications_pending': 2, 'documents_pending': 2, 'awaiting_allocation': 1, 'withdrawn_students': 0}
+PASS - submitted | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religion":"Islam","photo":null,"previous_school
+PASS - submitted_at stamped 
+PASS - double submit refused -> 409 | {"detail":"Cannot move a submitted application to submitted"}
+PASS - moved to under review | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religion":"Islam","photo":null,"previous_school
+PASS - double review refused -> 409 | {"detail":"Cannot move a under review application to under review"}
+PASS - approved | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religion":"Islam","photo":null,"previous_school":"Little Stars School","previous_class"
+PASS - student materialised on approval | {'academic_year_id': 1, 'first_name': 'Reg', 'last_name': 'Mainkid', 'date_of_birth': '2014-05-04', 'gender': 'Male', 'cnic': '35202-1112223-1', 'blood_group': 'B+', 'religion': 'Islam', 'photo': None, 'previous_school': 'Little Stars School', 'previous_class': 'Class 5', 'father_name': 'Rafiq Maink
+PASS - admission number assigned on approval | GVHS001-2026-00002
+PASS - final application can no longer be edited -> 409 | {"detail":"A approved application can no longer be edited"}
+PASS - double approval refused -> 409 | {"detail":"Cannot move a approved application to approved"}
+PASS - enrolled | {"academic_year_id":1,"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","blood_group":"B+","religion":"Islam","photo":null,"previous_school
+PASS - enrolled_at stamped 
+PASS - registrar can open the student record | {"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","admission_date":"2026-11-11","address":"12 Model Town, Green Valley","phone":null,"email":"rafiq.mainkid@example.edu","religion
+PASS - enrolled student is active | active
+PASS - student carries the admission number | GVHS001-2026-00002
+PASS - internal id and admission number are two identifiers | (160, 'GVHS001-2026-00002')
+PASS - sibling application created | {"academic_year_id":1,"first_name":"Reg","last_name":"Sibkid","date_of_birth":"2016-02-02","gender":"Female","cnic":null,"blood_group":null,"religion":null,"photo":null,"previous_school":null,"previous_class":null,"father_name":"Rafiq Maink
+PASS - sibling approved | {"academic_year_id":1,"first_name":"Reg","last_name":"Sibkid","date_of_birth":"2016-02-02","gender":"Female","cnic":null,"blood_group":null,"religion":null,"photo":null,"previous_school":null,"previous_class":null,"father_name":"Rafiq Maink
+PASS - shared landline created two guardians (father + mother), not one | [(104, 'Rafiq', 'Father'), (105, 'Sana', 'Mother')]
+PASS - sibling reuses the father and adds only the new mother | (27, 28)
+PASS - both children share one family | (2, 2)
+PASS - sibling reuses the existing family | (70, 70)
+PASS - both children are linked to the shared father | 4
+PASS - dashboard KPIs match the database (two students admitted) | {'total_students': 27, 'new_admissions_this_month': 2, 'pending_inquiries': 1, 'applications_pending': 1, 'documents_pending': 2, 'awaiting_allocation': 1, 'withdrawn_students': 0}
+
+== 5. configurable Principal approval ==
+PASS - registrar can read the approval config | {"admission_requires_approval":false}
+PASS - default is registrar-approves-directly | {"admission_requires_approval":false}
+PASS - registrar may not change school settings -> 403 | {"detail":"Missing permission: update_school"}
+PASS - school admin hands approval to the Principal | {"admission_requires_approval":true}
+PASS - dashboard reports the new config | {"total_students":27,"new_admissions_this_month":2,"pending_inquiries":1,"applications_pending":1,"documents_pending":2,"awaiting_allocation":1,"withdrawn_stude
+PASS - application created under the new rule | {"academic_year_id":1,"first_name":"Reg","last_name":"Configkid","date_of_birth":null,"gender":null,"cnic":null,"blood_group":null,"religion":null,"photo":null,"previous_school":null,"previous_class":null,"father_name":"Tariq Configkid","fa
+PASS - registrar approval blocked by config -> 403 | {"detail":"This school requires Principal/Admin approval for admissions"}
+PASS - the 403 explains who must approve | {"detail":"This school requires Principal/Admin approval for admissions"}
+PASS - principal approval allowed | {"academic_year_id":1,"first_name":"Reg","last_name":"Configkid","date_of_birth":null,"gender":null,"cnic":null,"blood_group":null,"religion":null,"photo":null,"previous_school":null,"previous_class":null,"father_name":"Tariq Configkid","fa
+PASS - principal enrolls the student | {"academic_year_id":1,"first_name":"Reg","last_name":"Configkid","date_of_birth":null,"gender":null,"cnic":null,"blood_group":null,"religion":null,"photo":null,"previous_school":null,"previous_class":
+PASS - config restored | {"admission_requires_approval":false}
+PASS - registrar approves directly again | {"admission_requires_approval":false}
+
+== 6. admission numbers ==
+PASS - format SCHOOL-CODE-YEAR-00001 | GVHS001-2026-00002
+PASS - no duplicate admission number inside the school | 28
+PASS - database rejects a duplicate admission number | null value in column "enrollment_status" of relation "students" violates not-null constraint
+DETAIL:  Failing row contains (163, DUP-1, null, null, Dup, Lick, null, null, null, null, null, null, null,
+PASS - school codes keep the two tenants apart | GVHS001-2026-00002
+
+== 7. student records, search & change history ==
+PASS - search by admission number | 1
+PASS - search by name | [{"first_name":"Reg","last_name":"Sibkid","date_of_birth":"2016-02-02","gender":"Female","cnic":null,"admission_date":"2026-11-11","address":null,"phone":null,"
+PASS - search with no hit returns an empty list | []
+PASS - student history readable | {"enrollments":[{"id":30,"academic_year_id":1,"academic_year":"2025-2026","class_id":1,"class_name":"Class 6","section_id":1,"section_name":"A","roll_number":3,"status":"active","created_at":"2026-11-10T19:39:28.840057-08:00"}],"admissions"
+PASS - history carries enrollments, admissions and changes | ['enrollments', 'admissions', 'changes']
+PASS - the admission is part of the history | [{'id': 41, 'admission_number': 'GVHS001-2026-00002', 'status': 'enrolled', 'admission_date': '2026-11-11', 'approved_at': '2026-11-10T19:39:28.327728-08:00'}]
+PASS - the current session enrollment exists | [{'id': 30, 'academic_year_id': 1, 'academic_year': '2025-2026', 'class_id': 1, 'class_name': 'Class 6', 'section_id': 1, 'section_name': 'A', 'roll_number': 3, 'status': 'active', 'created_at': '2026-11-10T19:39:28.840057-08:00'}]
+PASS - registrar edits the record | {"first_name":"Reg","last_name":"Mainkid","date_of_birth":"2014-05-04","gender":"Male","cnic":"35202-1112223-1","admission_date":"2026-11-11","address":"45 Green Avenue, Green Valley","phone":null,"email":"rafiq.mainkid@example.edu","religi
+PASS - change history readable | [{"id":67,"student_id":160,"changed_by":219,"changed_by_name":"Rida Registrar","section":"address","changes":{"address":{"from":"12 Model Town, Green Valley","to":"45 Green Avenue, Green Valley"},"blo
+PASS - change history is not empty | 2
+PASS - every change says who and when | [{'id': 67, 'student_id': 160, 'changed_by': 219, 'changed_by_name': 'Rida Registrar', 'section': 'address', 'changes': {'address': {'from': '12 Model Town, Green Valley', 'to': '45 Green Avenue, Green Valley'}, 'blood_group': {'from': 'B+', 'to': 'O+'}}, 'note': 'Student record updated', 'created_a
+PASS - school-wide change feed readable | [{"id":67,"student_id":160,"changed_by":219,"changed_by_name":"Rida Registrar","section":"address","changes":{"address":{"from":"12 Model Town, Green Valley","t
+PASS - change rows are append-only per section | {'address', 'admission'}
+
+== 8. class & section allocation ==
+PASS - allocation overview readable | {"academic_year":{"id":1,"name":"2025-2026"},"classes":[{"id":1,"name":"Class 6","code":"CLS06","sections":[{"id":1,"name":"A","capacity":40,"occupied":4,"free":36,"is_full":false},{"id":2,"name":"B","capacity":40,"occupied":3,"free":37,"is
+PASS - classes listed with sections | 5
+PASS - capacity / occupied / free are reported | {'id': 1, 'name': 'A', 'capacity': 40, 'occupied': 4, 'free': 36, 'is_full': False}
+PASS - students without a section are surfaced | [{'id': 25, 'student_id': '2026-XXX-1001', 'admission_number': 'GVHS001-2026-00001', 'name': 'hamza iftikhar', 'class_name': None, 'admission_date': None}]
+PASS - seat availability endpoint works | [{"id":1,"name":"A","class_id":1,"capacity":40,"occupied":4,"free":36,"is_full":false},{"id":2,"name":"B","class_id":1,"capacity":40,"occupied":3,"free":37,"is_
+PASS - same-section assignment refused -> 409 | {"detail":"Student is already in this section"}
+PASS - unknown section -> 404 | 404
+PASS - unknown student -> 404 | 404
+PASS - admin shrinks a section | {"name":"A","capacity":2,"class_id":3,"room_id":null,"id":5,"school_id":1,"room_name":null,"created_at":"2026-09-11T21:03:39.187192-07:00","updated_at":"2026-11-10T19:39:31.088445-08:00"}
+PASS - no admission into a full section -> 409 | {"detail":"Section A is full (2/2 seats)"}
+PASS - no allocation into a full section -> 409 | {"detail":"Section A is full (2/2 seats)"}
+PASS - capacity restored | {"name":"A","capacity":40,"class_id":3,"room_id":null,"id":5,"school_id":1,"room_name":null,"created_at":"2026-09-11T21:03:39.187192-07:00","updated_at":"2026-1
+PASS - student moved between sections | {"message":"Student allocated","student":{"id":160,"student_id":"2026-6A-1003","admission_number":"GVHS001-2026-00002","name":"Reg Mainkid","class_id":1,"section_id":2,"roll_number":4}}
+PASS - destination recorded | {'id': 160, 'student_id': '2026-6A-1003', 'admission_number': 'GVHS001-2026-00002', 'name': 'Reg Mainkid', 'class_id': 1, 'section_id': 2, 'roll_number': 4}
+PASS - roll number recomputed | {'id': 160, 'student_id': '2026-6A-1003', 'admission_number': 'GVHS001-2026-00002', 'name': 'Reg Mainkid', 'class_id': 1, 'section_id': 2, 'roll_number': 4}
+PASS - one enrollment row per session (never overwritten into a new student) | [(1, 2, 'active')]
+PASS - the session enrollment now points at the new section | [(1, 2, 'active')]
+PASS - the move is recorded as an approved transfer | [('section', 'approved', 1, 2)]
+PASS - the move is in the change history | ['allocation', 'address', 'admission']
+
+== 9. student documents queue ==
+PASS - pending queue readable | [{"student_id":160,"document_url":"/uploads/admissions/1/63b9aad3192d4d9794d385235b63c1b9.png","document_type":"student_photo","id":16,"school_id":1,"verified_at":null,"updated_at":"2026-11-10T19:39:2
+PASS - queue shows both application documents | [('student_photo', 'pending'), ('birth_certificate', 'pending')]
+PASS - queue rows carry the student name | [{'student_id': 160, 'document_url': '/uploads/admissions/1/63b9aad3192d4d9794d385235b63c1b9.png', 'document_type': 'student_photo', 'id': 16, 'school_id': 1, 'verified_at': None, 'updated_at': '2026-11-10T19:39:28.793419-08:00', 'file_name': 'photo.png', 'admission_id': 41, 'status': 'pending', 've
+PASS - dashboard KPIs match the database (documents pending in the queue) | {'total_students': 28, 'new_admissions_this_month': 3, 'pending_inquiries': 1, 'applications_pending': 1, 'documents_pending': 2, 'awaiting_allocation': 1, 'withdrawn_students': 0}
+PASS - document verified | {"student_id":160,"document_url":"/uploads/admissions/1/3ddd2e51732f475795f9cfd7bb6b2b99.pdf","document_type":"birth_certificate","id":15,"school_id":1,"verified_at":"2026-11-10T19:39:31.469043-08:00","updated_at":"2026-11-10T19:39:31.47105
+PASS - verifier recorded | {"student_id":160,"document_url":"/uploads/admissions/1/3ddd2e51732f475795f9cfd7bb6b2b99.pdf","document_type":"birth_certificate","id":15,"school_id":1,"verifie
+PASS - unknown document status refused -> 422 | 422
+PASS - document rejected | {"student_id":160,"document_url":"/uploads/admissions/1/63b9aad3192d4d9794d385235b63c1b9.png","document_type":"student_photo","id":16,"school_id":1,"verified_at":"2026-11-10T19:39:31.562258-08:00","up
+PASS - queue empty after verification | []
+PASS - dashboard KPIs match the database (no document pending) | {'total_students': 28, 'new_admissions_this_month': 3, 'pending_inquiries': 1, 'applications_pending': 1, 'documents_pending': 0, 'awaiting_allocation': 1, 'withdrawn_students': 0}
+PASS - queue searchable by student | [{"student_id":160,"document_url":"/uploads/admissions/1/63b9aad3192d4d9794d385235b63c1b9.png","document_type":"student_photo","id":16,"school_id":1,"verified_at":"2026-11-10T19:39:31.562258-08:00","u
+
+== 10. student ID cards ==
+PASS - ID cards readable | {"school":{"name":"Green Valley High School","code":"GVHS001","address":"123 Education Lane, Knowledge City","phone":"+91-1234567890","logo_url":"/uploads/schools/394fd075c56545c3a64154fdc6c17e36.jpeg"},"session":"2025-2026","cards":[{"id":
+PASS - school header present | {'name': 'Green Valley High School', 'code': 'GVHS001', 'address': '123 Education Lane, Knowledge City', 'phone': '+91-1234567890', 'logo_url': '/uploads/schools/394fd075c56545c3a64154fdc6c17e36.jpeg'}
+PASS - session printed | 2025-2026
+PASS - cards generated | 28
+PASS - the new student has a card | {'id': 160, 'student_id': '2026-6A-1003', 'admission_number': 'GVHS001-2026-00002', 'name': 'Reg Mainkid', 'photo': None, 'date_of_birth': '2014-05-04', 'gender': 'Male', 'blood_group': 'O+', 'roll_number': 4, 'class_name': 'Class 6', 'section_name': 'B', 'valid_till': '2026-03-31'}
+PASS - card carries the admission number | {'id': 160, 'student_id': '2026-6A-1003', 'admission_number': 'GVHS001-2026-00002', 'name': 'Reg Mainkid', 'photo': None, 'date_of_birth': '2014-05-04', 'gender': 'Male', 'blood_group': 'O+', 'roll_number': 4, 'class_name': 'Class 6', 'section_name': 'B', 'valid_till': '2026-03-31'}
+PASS - card has a validity date | {'id': 160, 'student_id': '2026-6A-1003', 'admission_number': 'GVHS001-2026-00002', 'name': 'Reg Mainkid', 'photo': None, 'date_of_birth': '2014-05-04', 'gender': 'Male', 'blood_group': 'O+', 'roll_number': 4, 'class_name': 'Class 6', 'section_name': 'B', 'valid_till': '2026-03-31'}
+PASS - filter by section | {"school":{"name":"Green Valley High School","code":"GVHS001","address":"123 Education Lane, Knowledge City","phone":"+91-1234567890","logo_url":"/uploads/schools/394fd075c56545c3a64154fdc6c17e36.jpeg
+PASS - search by admission number | {"school":{"name":"Green Valley High School","code":"GVHS001","address":"123 Education Lane, Knowledge City","phone":"+91-1234567890","logo_url":"/uploads/schools/394fd075c56545c3a64154fdc6c17e36.jpeg
+
+== 11. student transfers ==
+PASS - only the allocation move is on record before any transfer request | [{"id":19,"school_id":1,"student_id":160,"transfer_type":"section","academic_year_id":1,"from_class_id":1,"from_section_id":1,"to_class_id":1,"to_section_id":2,"to_school_name":null,"effective_date":"2026-11-11","reason":null,"status":"appr
+PASS - transfer into an unknown section -> 404 | 404
+PASS - school transfer needs a destination school -> 400 | {"detail":"Destination school is required"}
+PASS - section transfer needs a destination -> 400 | {"detail":"Destination section is required"}
+PASS - section transfer requested | {"id":20,"school_id":1,"student_id":164,"transfer_type":"section","academic_year_id":null,"from_class_id":2,"from_section_id":3,"to_class_id":2,"to_section_id":4,"to_school_name":null,"effective_date":null,"reason":"section change requested
+PASS - transfer starts submitted 
+PASS - registrar may not approve a transfer -> 403 | {"detail":"Missing permission: approve_studenttransfer"}
+PASS - principal approves the section transfer | {"id":20,"school_id":1,"student_id":164,"transfer_type":"section","academic_year_id":null,"from_class_id":2,"from_section_id":3,"to_class_id":2,"to_section_id":4,"to_school_name":null,"effective_date":null,"reason":"section change requested
+PASS - student actually moved | 4
+PASS - the section move did not double-book a transfer row | [(20, 'section', 'approved')]
+PASS - deciding twice refused -> 409 | {"detail":"Transfer already approved"}
+PASS - school transfer requested | {"id":21,"school_id":1,"student_id":164,"transfer_type":"school","academic_year_id":null,"from_class_id":2,"from_section_id":4,"to_class_id":null,"to_section_id":null,"to_school_name":"Little Flower School","effective_date":null,"reason":"f
+PASS - registrar may not approve a school transfer -> 403 | {"detail":"Missing permission: approve_studenttransfer"}
+PASS - principal approves the school transfer | {"id":21,"school_id":1,"student_id":164,"transfer_type":"school","academic_year_id":null,"from_class_id":2,"from_section_id":4,"to_class_id":null,"to_section_id":null,"to_school_name":"Little Flower School","effective_date":null,"reason":"f
+PASS - student marked transferred | transferred
+PASS - the session enrollment is closed, not deleted | withdrawn
+PASS - re-deciding an approved transfer -> 409 | {"detail":"Transfer already approved"}
+PASS - no second exit for a transferred student -> 409 | {"detail":"Student is transferred"}
+PASS - no withdrawal for a transferred student -> 409 | {"detail":"Student is transferred"}
+PASS - approved transfers filterable | 3
+
+== 12. withdrawal, dues clearance & leaving certificate ==
+PASS - withdrawal list starts empty | []
+PASS - admin raises an admission invoice | {"amount":5000.0,"base_amount":0.0,"discount_amount":0.0,"due_date":"2026-11-11","notes":"admission dues","id":577,"invoice_number":"INV-1-1-162-20261111083933099496","paid_amount":0.0,"status":"pending","fine_amount":0.0,"balance":5000.0,"
+PASS - withdrawal requested | {"id":5,"school_id":1,"student_id":162,"leaving_date":"2026-11-11","reason":"family moved abroad","last_class_id":1,"transfer_to_school":null,"dues_status":"pending","dues_note":null,"property_returned":false,"property_note":null,"status":"submitted","requested_by":219,"decided_by":null,"decided_at"
+PASS - request starts submitted | submitted
+PASS - dues start pending | pending
+PASS - outstanding dues are surfaced | 42000.0
+PASS - duplicate withdrawal refused -> 409 | {"detail":"A withdrawal request is already pending for this student"}
+PASS - certificate before approval refused -> 409 | {"detail":"Certificates are issued only after approval"}
+PASS - registrar may not approve a withdrawal -> 403 | {"detail":"Missing permission: approve_studentwithdrawal"}
+PASS - approval blocked while dues are open -> 409 | {"detail":"Outstanding dues must be cleared (or waived) before approval"}
+PASS - registrar records the clearance | {"id":5,"school_id":1,"student_id":162,"leaving_date":"2026-11-11","reason":"family moved abroad","last_class_id":1,"transfer_to_school":null,"dues_status":"cleared","dues_note":"paid in full","property_returned":true,"property_note":null,"
+PASS - principal approves the withdrawal | {"id":5,"school_id":1,"student_id":162,"leaving_date":"2026-11-11","reason":"family moved abroad","last_class_id":1,"transfer_to_school":null,"dues_status":"cleared","dues_note":"paid in full","property_returned":true,"property_note":null,"
+PASS - withdrawal approved | approved
+PASS - withdrawn student is archived, never deleted | [('withdrawn',)]
+PASS - financial history survives the withdrawal | 6
+PASS - the exit is in the change history | [('admission',), ('status',)]
+PASS - an approved withdrawal can no longer be edited -> 409 | {"detail":"A approved withdrawal can no longer be edited"}
+PASS - re-approving refused -> 409 | {"detail":"Withdrawal already approved"}
+PASS - leaving certificate issued | {"id":4,"school_id":1,"student_id":162,"withdrawal_id":5,"certificate_type":"leaving","certificate_number":"GVHS001-2026-LC0001","issued_date":"2026-11-11","status":"issued","content":{"school_name":"Green Valley High School","school_code":"GVHS001","school_address":"123 Education Lane, Knowledge Ci
+PASS - certificate number format | GVHS001-2026-LC0001
+PASS - leaving certificate type | leaving
+PASS - certificate content is populated | {'school_name': 'Green Valley High School', 'school_code': 'GVHS001', 'school_address': '123 Education Lane, Knowledge City', 'student_name': 'Reg Configkid', 'admission_number': 'GVHS001-2026-00004', 'student_id': '2026-6B-1003', 'date_of_birth': None, 'gender': None, 'last_class': 'Class 6', 'leav
+PASS - second certificate refused -> 409 | {"detail":"A certificate was already issued for this withdrawal"}
+PASS - certificate PDF renders | 200 application/pdf
+PASS - certificate listed | [{"id":4,"school_id":1,"student_id":162,"certificate_type":"leaving","issued_date":"2026-11-11","content":{"school_name":"Green Valley High School","school_code":"GVHS001","school_address":"123 Educat
+PASS - approved withdrawals filterable | 1
+PASS - dashboard KPIs match the database (one student withdrawn) | {'total_students': 27, 'new_admissions_this_month': 4, 'pending_inquiries': 1, 'applications_pending': 1, 'documents_pending': 0, 'awaiting_allocation': 1, 'withdrawn_students': 2}
+
+== 13. promotion & session management ==
+PASS - next academic year prepared | {"academic_year":{"name":"2026-2027","start_date":"2026-04-01","end_date":"2027-03-31","is_current":false,"id":4,"school_id":1,"created_at":"2026-11-10T19:39:33.997742-08:00","updated_at":"2026-11-10T19:39:33.997742-08:00"},"classes_created":5,"sections_created":12,"mappings":[{"from_class_id":1,"to
+PASS - classes copied for the new year | 5
+PASS - sections copied for the new year | 12
+PASS - current session left untouched | 2025-2026
+PASS - registrar can preview the promotion | {"from_academic_year":{"name":"2025-2026","start_date":"2025-04-01","end_date":"2026-03-31","is_current":true,"id":1,"school_id":1,"created_at":"2026-09-11T21:03:38.614568-07:00","updated_at":"2026-09-11T21:03:38.614568-07:00"},"to_academic
+PASS - preview lists candidates | 26
+PASS - preview offers destination classes | 5
+PASS - destination class and section resolved | (17, 39)
+PASS - malformed promotion payload -> 400 | {"detail":"Invalid promotion payload: 3 validation errors for PromotionConfirmRequest\nfrom_academic_year_id\n  Field required [type=missing, input_value={'nonsense': True}, input_type=dict]\n    For further information visit https://errors
+PASS - registrar submits the promotion for approval | {"id":5,"school_id":1,"from_academic_year_id":1,"to_academic_year_id":4,"payload":{"from_academic_year_id":1,"to_academic_year_id":4,"items":[{"student_id":165,"decision":"promoted","to_class_id":17,"to_section_id":39,"remarks":"passed all subjects"}]},"note":"bulk promotion for 2026-2027","status":
+PASS - request waits for approval | {"id":5,"school_id":1,"from_academic_year_id":1,"to_academic_year_id":4,"payload":{"from_academic_year_id":1,"to_academic_year_id":4,"items":[{"student_id":165,
+PASS - submitter recorded | {"id":5,"school_id":1,"from_academic_year_id":1,"to_academic_year_id":4,"payload":{"from_academic_year_id":1,"to_academic_year_id":4,"items":[{"student_id":165,
+PASS - registrar may not approve a promotion -> 403 | {"detail":"Missing permission: manage_promotion"}
+PASS - registrar may not apply promotions directly -> 403 | {"detail":"Missing permission: manage_promotion"}
+PASS - principal approves the promotion | {"id":5,"school_id":1,"from_academic_year_id":1,"to_academic_year_id":4,"payload":{"from_academic_year_id":1,"to_academic_year_id":4,"items":[{"student_id":165,"decision":"promoted","to_class_id":17,"to_section_id":39,"remarks":"passed all subjects"}]},"note":"bulk promotion for 2026-2027","status":
+PASS - request approved | approved
+PASS - result summary returned | {'processed': 1, 'promoted': 1, 'repeated': 0, 'graduated': 0, 'withdrawn': 0, 'from_academic_year_id': 1, 'to_academic_year_id': 4, 'current_academic_year_set': False}
+PASS - deciding the request twice -> 409 | {"detail":"Request already approved"}
+PASS - student moved into the new year's class | 17
+PASS - one enrollment row per session is kept | [(1, 'completed'), (4, 'active')]
+PASS - the old session is closed and the new one is active | [(1, 'completed'), (4, 'active')]
+PASS - promotion recorded in the promotion table | [('promoted', 1, 4)]
+PASS - silly request accepted for the record | {"id":6,"school_id":1,"from_academic_year_id":1,"to_academic_year_id":1,"payload":{"from_academic_year_id":1,"to_academic_year_id":1,"items":[{"student_id":165,"decision":"promoted"}]},"note":null,"status":"pending","requested_by":219,"deci
+PASS - impossible promotion rejected -> 400 | {"detail":"Source and destination academic years must differ"}
+PASS - rejected requests listed | [{"id":6,"school_id":1,"from_academic_year_id":1,"to_academic_year_id":1,"payload":{"from_academic_year_id":1,"to_academic_year_id":1,"items":[{"student_id":165,"decision":"promoted"}]},"note":null,"s
+
+== 14. parent & guardian management ==
+PASS - search by phone | [{"id":104,"first_name":"Rafiq","last_name":"Mainkid","phone":"0300-7770001","email":null,"address":"12 Model Town, Green Valley","cnic":null,"occupation":null,"guardian_relationship":"Father","is_primary":true,"family_id":70,"family_name":
+PASS - one account shows both children | [('Rafiq', 2), ('Sana', 2)]
+PASS - search by name | [{"id":104,"first_name":"Rafiq","last_name":"Mainkid","phone":"0300-7770001","email":null,"address":"12 Model Town, Green Valley","cnic":null,"occupation":null,"guardian_relationship":"Father","is_pri
+PASS - no-hit search returns an empty list | []
+PASS - registrar sees the whole school's guardians | 34
+PASS - new guardian registered | {"first_name":"Extra","last_name":"Guardian","phone":"0300-7770061","email":null,"address":null,"occupation":null,"cnic":null,"guardian_relationship":"Uncle","is_primary":false,"id":113,"school_id":1,"family_id":null,"family":null,"students
+PASS - guardian linked to the student | {"first_name":"Extra","last_name":"Guardian","phone":"0300-7770061","email":null,"address":null,"occupation":null,"cnic":null,"guardian_relationship":"Uncle","is_primary":false,"id":113,"school_id":1,"family_id":null,"family":null,"students
+PASS - linking a foreign student -> 404 | {"detail":"One or more students not found in this school"}
+PASS - guardian linked to a second child | {"first_name":"Extra","last_name":"Guardian","phone":"0300-7770061","email":null,"address":null,"occupation":null,"cnic":null,"guardian_relationship":"Uncle","is_primary":false,"id":113,"school_id":1,"family_id":70,"family":{"id":70,"family
+PASS - both children now listed | {"first_name":"Extra","last_name":"Guardian","phone":"0300-7770061","email":null,"address":null,"occupation":null,"cnic":null,"guardian_relationship":"Uncle","is_primary":false,"id":113,"school_id":1,"family_id":70,"family":{"id":70,"family
+PASS - linking a foreign family -> 404 | {"detail":"Family not found"}
+PASS - parent portal activated | {"message":"Portal activated","username":"regparent1","user_id":225}
+PASS - a username was handed out | {"message":"Portal activated","username":"regparent1","user_id":225}
+PASS - parent can sign in | {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMjUiLCJleHAiOjE3OTQzNzAxNzd9.1Esx9ffvwUmsJNKCEyJkD9xVfo_6EXhpstmqkA5-rkw","refresh_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdW
+PASS - second portal login refused -> 409 | {"detail":"This guardian already has a portal login"}
+PASS - portal deactivated | {"message":"Portal deactivated"}
+PASS - deactivated login refused | 403 {"detail":"Account is inactive"}
+
+== 15. attendance & fee info (read only) ==
+PASS - attendance summary readable | {"month":"2026-09","sessions":5,"overall":{"present":29,"absent":9,"late":6,"leave":6,"marked":50,"percentage":58.0},"sections":[{"section_id":8,"section_name":"A","class_name":"Class 9","days":5,"present":5,"absent":2,"late":2,"leave":1,"m
+PASS - sessions counted | 5
+PASS - per-section rows returned | 5
+PASS - overall percentage computed | {'present': 29, 'absent': 9, 'late': 6, 'leave': 6, 'marked': 50, 'percentage': 58.0}
+PASS - current month defaults cleanly | {"month":"2026-11","sessions":0,"overall":{"present":0,"absent":0,"late":0,"leave":0,"marked":0,"percentage":null},"sections":[]}
+PASS - malformed month refused -> 400 | 400
+PASS - registrar may not mark attendance -> 403 | 403
+PASS - fee clearance view readable | {"rows":[{"student_id":165,"name":"Reg Promokid","student_number":"2026-6A-1005","admission_number":"GVHS001-2026-00006","class_name":"Class 7","section_name":"A","admission_date":"2026-11-11","invoices":5,"invoiced":37000.0,"paid":0.0,"out
+PASS - view is flagged read-only | True
+PASS - withdrawn student still shows his financial position | {'student_id': 162, 'name': 'Reg Configkid', 'student_number': '2026-6B-1003', 'admission_number': 'GVHS001-2026-00004', 'class_name': 'Class 6', 'section_name': 'B', 'admission_date': '2026-11-11', 'invoices': 6, 'invoiced': 42000.0, 'paid': 0.0, 'outstanding': 42000.0, 'pending_invoices': 6, 'clea
+PASS - dues were open before the clearance | pending
+PASS - every row carries a clearance flag | {'no-invoices', 'pending'}
+PASS - registrar may not change an invoice -> 403 | 403
+
+== 16. registrar permissions (money, salary, settings) ==
+PASS - registrar cannot collect a fee -> 403 | 403 {"detail":"Missing permission: create_feepayment"}
+PASS - registrar cannot raise an expense -> 403 | 403 {"detail":"Missing permission: create_expense"}
+PASS - registrar cannot run payroll -> 403 | 403 {"detail":"Missing permission: manage_payroll"}
+PASS - registrar cannot delete a student -> 403 | 403 {"detail":"Missing permission: delete_student"}
+PASS - registrar cannot apply a promotion -> 403 | 403 {"detail":"Missing permission: manage_promotion"}
+PASS - registrar cannot create a role -> 403 | 403 {"detail":"Missing permission: create_role"}
+PASS - registrar cannot create a user -> 403 | 403 {"detail":"Missing permission: create_user"}
+PASS - registrar cannot edit school settings -> 403 | 403 {"detail":"Missing permission: update_school"}
+PASS - registrar cannot change the approval rule -> 403 | 403 {"detail":"Missing permission: update_school"}
+PASS - registrar cannot read the notice write API -> 403 | 403 {"detail":"Missing permission: create_notice"}
+PASS - registrar still reads notices | 200
+PASS - registrar still reads invoices | 200
+PASS - registrar still reads attendance | 200
+
+== 17. admission reports (json + excel + pdf) ==
+PASS - report new-admissions json | {"report":"new-admissions","title":"New Admissions","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"admission_number","labe
+PASS - report new-admissions excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report new-admissions pdf | 200 application/pdf
+PASS - report class-list json | {"report":"class-list","title":"Class-wise Student List","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"class","label":"Cl
+PASS - report class-list excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report class-list pdf | 200 application/pdf
+PASS - report section-strength json | {"report":"section-strength","title":"Section-wise Strength","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"class","label"
+PASS - report section-strength excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report section-strength pdf | 200 application/pdf
+PASS - report gender json | {"report":"gender","title":"Gender-wise Distribution","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"gender","label":"Gend
+PASS - report gender excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report gender pdf | 200 application/pdf
+PASS - report age json | {"report":"age","title":"Age-wise Distribution","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"age_group","label":"Age Gro
+PASS - report age excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report age pdf | 200 application/pdf
+PASS - report pending-applications json | {"report":"pending-applications","title":"Pending Applications","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"application
+PASS - report pending-applications excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report pending-applications pdf | 200 application/pdf
+PASS - report incomplete-documents json | {"report":"incomplete-documents","title":"Incomplete / Unverified Documents","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key"
+PASS - report incomplete-documents excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report incomplete-documents pdf | 200 application/pdf
+PASS - report withdrawn json | {"report":"withdrawn","title":"Withdrawn & Transferred Students","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"name","lab
+PASS - report withdrawn excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report withdrawn pdf | 200 application/pdf
+PASS - report promotions json | {"report":"promotions","title":"Promotion Report","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"student","label":"Student
+PASS - report promotions excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report promotions pdf | 200 application/pdf
+PASS - report parent-contacts json | {"report":"parent-contacts","title":"Parent Contact List","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"guardian","label"
+PASS - report parent-contacts excel | 200 application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+PASS - report parent-contacts pdf | 200 application/pdf
+PASS - unknown report refused | 404
+PASS - foreign class filter refused | 404
+PASS - principal can read the reports | 200
+PASS - class filter works | {"report":"class-list","title":"Class-wise Student List","school":"Green Valley High School","subtitle":"Registrar Portal","columns":[{"key":"class","label":"Class"},{"key":"section","label":"Section"},{"key":"roll","label":"Roll"},{"key":"
+
+== 18. tenant isolation (a second school) ==
+PASS - a registrar for the second school | {"email":"registrar3@bfhs.edu","username":"registrar3","first_name":"Bright","last_name":"Registrar","phone":null,"id":226,"is_active":true,"is_superuser":false,"role_id":7,"role":{"name":"Registrar","description":"Admissions, student recor
+PASS - he belongs to school 3 | {"email":"registrar3@bfhs.edu","username":"registrar3","first_name":"Bright","last_name":"Registrar","phone":null,"id":226,"is_active":true,"is_superuser":false,"role_id":7,"role":{"name":"Registrar",
+PASS - empty dashboard for an empty school | {"total_students":0,"new_admissions_this_month":0,"pending_inquiries":0,"applications_pending":0,"documents_pending":0,"awaiting_allocation":0,"withdrawn_students":0,"recent_students":[],"pending_appl
+PASS - school 3 total_students is zero | total_students=0
+PASS - school 3 new_admissions_this_month is zero | new_admissions_this_month=0
+PASS - school 3 pending_inquiries is zero | pending_inquiries=0
+PASS - school 3 applications_pending is zero | applications_pending=0
+PASS - school 3 documents_pending is zero | documents_pending=0
+PASS - school 3 awaiting_allocation is zero | awaiting_allocation=0
+PASS - school 3 withdrawn_students is zero | withdrawn_students=0
+PASS - school 3 has no recent students | []
+PASS - school 3 sees nothing of school 1 at /admission-inquiries/ | 200 []
+PASS - school 3 sees nothing of school 1 at /admissions/ | 200 []
+PASS - school 3 sees nothing of school 1 at /students/ | 200 []
+PASS - school 3 sees nothing of school 1 at /registrar/parents | 200 []
+PASS - school 3 sees nothing of school 1 at /registrar/transfers | 200 []
+PASS - school 3 sees nothing of school 1 at /registrar/withdrawals | 200 []
+PASS - school 3 sees nothing of school 1 at /registrar/certificates | 200 []
+PASS - school 3 sees nothing of school 1 at /registrar/documents | 200 []
+PASS - school 3 sees nothing of school 1 at /registrar/changes | 200 []
+PASS - school 3 has no classes | {"academic_year":null,"classes":[],"awaiting":[]}
+PASS - school 3 ID cards are empty | {"school":{"name":"Bright Future High School","code":"BFHS","address":"Viram Chack No. 4 p/o Pattoki Tehsil Chunian District Kasur","phone":"+923014045375","logo_url":null},"session":null,"cards":[]}
+PASS - school 3 header uses its own code | {"school":{"name":"Bright Future High School","code":"BFHS","address":"Viram Chack No. 4 p/o Pattoki Tehsil Chunian District Kasur","phone":"+923014045375","logo_url":null},"session":null,"cards":[]}
+PASS - school 3 cannot touch student history -> 404 | 404 {"detail":"Student not found"}
+PASS - school 3 cannot touch allocate a school 1 student -> 404 | 404 {"detail":"Student not found"}
+PASS - school 3 cannot touch read a school 1 document -> 404 | 404 {"detail":"Document not found"}
+PASS - school 3 cannot touch link a school 1 parent -> 404 | 404 {"detail":"Parent not found"}
+PASS - school 3 cannot touch withdraw a school 1 student -> 404 | 404 {"detail":"Student not found"}
+PASS - school 3 cannot touch transfer a school 1 student -> 404 | 404 {"detail":"Student not found"}
+PASS - school 3 cannot touch admit into a school 1 class -> 404 | 404 {"detail":"Class not found"}
+PASS - school 3 cannot touch report on a school 1 class -> 404 | 404 {"detail":"Class not found"}
+PASS - school 3 registers its own student | {"academic_year_id":null,"first_name":"Third","last_name":"Tenant","date_of_birth":null,"gender":null,"cnic":null,"blood_group":null,"religion":null,"photo":null,"previous_school":null,"previous_class":null,"father_name":"Third Tenant Father","father_phone":"0300-7770051","mother_name":"Third Tenant
+PASS - school 3 approves directly | {"academic_year_id":null,"first_name":"Third","last_name":"Tenant","date_of_birth":null,"gender":null,"cnic":null,"blood_group":null,"religion":null,"photo":null,"previous_school":null,"previous_class":null,"father_name":"Third Tenant Fathe
+PASS - the second school gets its own numbering series | BFHS-2026-00001
+PASS - the same serial exists in both schools without clashing | ('GVHS001-2026-00002', 'BFHS-2026-00001')
+PASS - school 3 numbers are protected too | null value in column "enrollment_status" of relation "students" violates not-null constraint
+DETAIL:  Failing row contains (167, DUP-2, null, null, Dup, Lick, null, null, null, null, null, null, null,
+PASS - school 3 report shows only its own row | {"report":"new-admissions","title":"New Admissions","school":"Bright Future High School","subtitle":"Registrar Portal","columns":[{"key":"admission_number","label":"Admission Number"},{"key":"student_id","label":"Student Id"},{"key":"name",
+PASS - school 3 cannot search school 1 students | []
+
+== 19. cleanup & baseline verification ==
+PASS - student_changes back to its baseline | (0, 0)
+PASS - student_certificates back to its baseline | (0, 0)
+PASS - student_withdrawals back to its baseline | (0, 0)
+PASS - student_transfers back to its baseline | (0, 0)
+PASS - student_promotions back to its baseline | (0, 0)
+PASS - student_enrollments back to its baseline | (0, 0)
+PASS - student_documents back to its baseline | (0, 0)
+PASS - student_fee_assignments back to its baseline | (120, 120)
+PASS - fee_invoices back to its baseline | (153, 153)
+PASS - students back to its baseline | (25, 25)
+PASS - student_admissions back to its baseline | (0, 0)
+PASS - admission_inquiries back to its baseline | (0, 0)
+PASS - parents back to its baseline | (25, 25)
+PASS - families back to its baseline | (1, 1)
+PASS - users back to its baseline | (61, 61)
+PASS - sections back to its baseline | (12, 12)
+PASS - classes back to its baseline | (5, 5)
+PASS - academic_years back to its baseline | (1, 1)
+PASS - no student left without an admission number 
+PASS - no leftover row carries this suite's phones 
+PASS - the second school's registrar is gone 
+PASS - no second academic year left behind | 2025-2026
+PASS - section capacities restored | [(1, 40), (2, 40), (3, 40), (4, 40), (6, 40), (7, 40), (8, 40), (9, 40), (10, 40), (11, 40), (12, 40), (5, 40)]
+PASS - approval rule restored | [(1, False), (3, False)]
+PASS - admission sequences match the surviving students | [(1, 2025, 'admission', 24), (1, 2026, 'admission', 1), (1, 2026, 'certificate', 0)]
+PASS - nobody was withdrawn or transferred by accident | 0
+
+359/359 checks passed
+ALL REGISTRAR PORTAL TESTS PASSED

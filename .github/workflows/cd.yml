@@ -1,0 +1,47 @@
+name: CD
+
+# Deploys to the machine that runs the containers.
+#
+# The deploy job runs on a SELF-HOSTED runner labelled `docker-host` (your
+# laptop), because the stack has to come up where Docker Desktop lives. It is
+# gated behind the repository variable DEPLOY_ENABLED so the workflow stays
+# cleanly "skipped" until that runner exists - see scripts/register-runner.ps1.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cd-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Spin up containers
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: [self-hosted, docker-host]
+    steps:
+      - uses: actions/checkout@v4
+
+      # Rebuilds only the images whose source changed (layer cache makes the
+      # unchanged ones a no-op) and restarts the stack in place.
+      - name: docker compose up
+        run: docker compose up -d --build
+
+      - name: Wait for the API to answer /health
+        shell: bash
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8001/health >/dev/null 2>&1; then
+              echo "backend healthy after ${i} attempt(s)"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::backend never became healthy"
+          docker compose logs --tail 150 backend
+          exit 1
+
+      - name: Report stack status
+        if: always()
+        run: docker compose ps

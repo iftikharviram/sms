@@ -1,0 +1,74 @@
+# SMS - container stack
+#
+#   docker compose up --build
+#
+# Ports are offset from your dev servers so both can run side by side:
+#   service   container   host     dev server on that host port
+#   postgres  5432        5433     (5432 = your local Windows PostgreSQL)
+#   backend   8000        8001     (8000 = uvicorn --reload)
+#   frontend  3000        3001     (3000 = next dev)
+#
+# The database is seeded with demo data on FIRST boot only (the entrypoint
+# seeds when the users table is empty, then never again - seed.py TRUNCATEs).
+
+name: sms
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sms_dev_password}
+      POSTGRES_DB: sms_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d sms_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    ports:
+      - "8001:8000"
+    environment:
+      # Overrides backend/.env (compose `environment` beats `env_file`), so the
+      # container talks to the db service, not localhost.
+      DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-sms_dev_password}@db:5432/sms_db
+      ASYNC_DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-sms_dev_password}@db:5432/sms_db
+      # QR links on printed slips must point at the frontend the phone opens.
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:3001}
+      # Don't pull the Whisper model during boot; it downloads on first dictation.
+      STT_WARMUP_ON_START: "false"
+      UPLOAD_DIR: /app/uploads
+    # Pulls GOOGLE_API_KEY / SECRET_KEY out of your git-ignored backend/.env.
+    # `required: false` keeps CI (which has no .env) working.
+    env_file:
+      - path: ./backend/.env
+        required: false
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # Baked in at build time; the browser reaches the API on the host port.
+        NEXT_PUBLIC_API_URL: http://localhost:8001/api/v1
+    ports:
+      - "3001:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  uploads:

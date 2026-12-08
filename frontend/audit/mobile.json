@@ -1,0 +1,1731 @@
+[
+  {
+    "route": "/accounts",
+    "flags": [
+      "7 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Students h=38",
+        "Families h=38",
+        "Teachers & Employees h=38",
+        "All h=30",
+        "With ID h=30",
+        "Without ID h=30"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/admission-fees",
+    "flags": [
+      "26 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "hamza iftikhar h=33",
+        "Rabia Siddiqui h=33",
+        "Salman Ahmed h=33",
+        "Fatima Zahra h=33",
+        "Hassan Shah h=33",
+        "Mariam Noor h=33",
+        "Abdullah Khalid h=33",
+        "Iqra Ali h=33",
+        "Shayan Khan h=33",
+        "Aleena Akhtar h=33",
+        "Zayan Malik h=33",
+        "Eman Usman h=33",
+        "Taha Rashid h=33",
+        "Laiba Hassan h=33",
+        "Rayan Ali h=33",
+        "Mahnoor Ahmed h=33",
+        "Daniyal Khan h=33",
+        "Hira Butt h=33",
+        "Omar Sheikh h=33",
+        "Aiman Malik h=33",
+        "Hamza Raza h=33",
+        "Zainab Ali h=33",
+        "Bilal Hassan h=33",
+        "Sara Khan h=33",
+        "Ali Ahmed h=33"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/admission-inquiries",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/admissions/new",
+    "flags": [
+      "6 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Personal1 h=36",
+        "Parent / Guardian2 h=36",
+        "Academic3 h=36",
+        "Documents4 h=36",
+        "Review5 h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/admissions",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "start a new admission h=33"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/admissions/1",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to applications h=20"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/allocations",
+    "flags": [
+      "2 small taps",
+      "1 stat grids 1-col"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "hamza iftikhar h=16"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [
+        "5 items -> 1 col"
+      ],
+      "wide": []
+    }
+  },
+  {
+    "route": "/announcements",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "? h=16",
+        "My Classes h=16"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/appointments",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/approvals",
+    "flags": [
+      "5 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Pending h=36",
+        "Approved h=36",
+        "Rejected h=36",
+        "All h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/attendance/leave",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/attendance",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/attendance/penalties",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/attendance-overview",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/award-sheets",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/bank",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/cash-book",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/classes",
+    "flags": [
+      "13 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12",
+        "? h=12"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/dashboard",
+    "flags": [
+      "3 small taps",
+      "1 stat grids 1-col"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "View all h=20",
+        "View all h=20"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [
+        "3 items -> 1 col"
+      ],
+      "wide": []
+    }
+  },
+  {
+    "route": "/date-sheet",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/employees",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/exams",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/exams/1/award",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Exams h=20"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/exams/1",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Exams h=20",
+        "View Exam Reports h=17"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/expenses",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/families",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "FAM-1-1001 h=33",
+        "iftikhar hussain h=33"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/families/policies",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Families h=20"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/families/1",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Families h=20",
+        "hamza iftikhar h=33"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/fee-defaulters",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Defaulters h=36",
+        "Follow-ups h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/fees/challans",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/fees/ledger",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/fees",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/fees/setup",
+    "flags": [
+      "5 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Fee Heads h=38",
+        "Fee Groups h=38",
+        "Board Fees h=38",
+        "Concessions h=38"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/final-results",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/finance",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/financial-documents",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/financial-reports",
+    "flags": [
+      "11 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Daily Collection h=36",
+        "Monthly Fee h=36",
+        "Outstanding Fees h=36",
+        "Class-wise Collection h=36",
+        "Expense by Category h=36",
+        "Salary Report h=36",
+        "Cash Book h=36",
+        "Bank Book h=36",
+        "Income & Expenditure h=36",
+        "Annual Report h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/front-desk",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/grading-policies",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/homework",
+    "flags": [
+      "1 small taps",
+      "1 stat grids 1-col"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [
+        "3 items -> 1 col"
+      ],
+      "wide": []
+    }
+  },
+  {
+    "route": "/id-cards",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/income",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/inventory",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/leave-management",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Speak h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/leaving-certificates",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Withdrawals h=36",
+        "Certificates h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/lesson-plans",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/library/fines",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/library/issue",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/library/overdue",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/library",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/marks-monitor",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/my-classes",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/myexams",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/myexams/1",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to My Results h=20",
+        "Print Card h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/notices",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Speak h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/paper-generator",
+    "flags": [
+      "3 small taps",
+      "1 stat grids 1-col"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "English h=32",
+        "اردو h=32"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [
+        "4 items -> 1 col"
+      ],
+      "wide": []
+    }
+  },
+  {
+    "route": "/parent-inquiries",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/parents",
+    "flags": [
+      "26 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "hamza iftikhar h=20",
+        "Ali Ahmed h=20",
+        "Sara Khan h=20",
+        "Bilal Hassan h=20",
+        "Zainab Ali h=20",
+        "Hamza Raza h=20",
+        "Aiman Malik h=20",
+        "Omar Sheikh h=20",
+        "Hira Butt h=20",
+        "Daniyal Khan h=20",
+        "Mahnoor Ahmed h=20",
+        "Rayan Ali h=20",
+        "Laiba Hassan h=20",
+        "Taha Rashid h=20",
+        "Eman Usman h=20",
+        "Zayan Malik h=20",
+        "Aleena Akhtar h=20",
+        "Shayan Khan h=20",
+        "Iqra Ali h=20",
+        "Abdullah Khalid h=20",
+        "Mariam Noor h=20",
+        "Hassan Shah h=20",
+        "Fatima Zahra h=20",
+        "Salman Ahmed h=20",
+        "Rabia Siddiqui h=20"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/payroll",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/performance",
+    "flags": [
+      "26 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29",
+        "Open h=29"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/phone-calls",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/platform/billing",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Dashboard h=17"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/platform/payments",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Dashboard h=17"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/platform/subscriptions",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Dashboard h=17"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/platform/support",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Dashboard h=17"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/platform/users",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Dashboard h=17"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/portals",
+    "flags": [
+      "13 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Open portal h=36",
+        "Staff Accounts h=30"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/profile",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/promotions",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Promote h=32",
+        "History h=32"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/question-bank",
+    "flags": [
+      "5 small taps",
+      "1 stat grids 1-col"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "English h=32",
+        "اردو h=32",
+        "Edit h=16",
+        "Delete h=16"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [
+        "5 items -> 1 col"
+      ],
+      "wide": []
+    }
+  },
+  {
+    "route": "/registrar-reports",
+    "flags": [
+      "11 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "New Admissions h=36",
+        "Class-wise Students h=36",
+        "Section Strength h=36",
+        "Gender Ratio h=36",
+        "Age Profile h=36",
+        "Pending Applications h=36",
+        "Incomplete Documents h=36",
+        "Withdrawn Students h=36",
+        "Promotions h=36",
+        "Parent Contacts h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/report-cards",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/reports",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/result-approval",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/result-compilation",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/risk-alerts",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/salary",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/schools",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Dashboard h=17"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/settings",
+    "flags": [
+      "5 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Show fees to students h=24",
+        "English h=32",
+        "اردو h=32",
+        "Automatic monthly billin h=24"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/staff",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/student-documents",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/student-search",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/students",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/students/1",
+    "flags": [
+      "2 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Back to Students h=20"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/subjects",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/teachers",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/timetable",
+    "flags": [
+      "8 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Timetable h=32",
+        "Availability h=32",
+        "Constraints h=32",
+        "Assignments h=32",
+        "Reports h=32",
+        "Setup h=32",
+        "Versions h=32"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/transactions",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Ledger h=36",
+        "Audit Log h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/transfers",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/transport/attendance",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/transport/drivers",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/transport/fees",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/transport/maintenance",
+    "flags": [
+      "1 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/transport",
+    "flags": [
+      "4 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Routes & Stops h=38",
+        "Vehicles & Drivers h=38",
+        "Student Assignments h=38"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  },
+  {
+    "route": "/vouchers",
+    "flags": [
+      "3 small taps"
+    ],
+    "r": {
+      "overflow": 0,
+      "small": [
+        "SMS h=28",
+        "Fee Vouchers h=36",
+        "Receipts h=36"
+      ],
+      "tiny": [],
+      "clipped": [],
+      "stat1": [],
+      "wide": []
+    }
+  }
+]

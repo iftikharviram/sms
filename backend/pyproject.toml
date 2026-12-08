@@ -1,0 +1,19 @@
+[project]
+name = "sms-backend"
+version = "1.0.0"
+description = "School Management System - Backend API"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.scripts]
+sms-api = "uvicorn app.main:app --reload"
+
+[tool.uv]
+python-preference = "only-managed"
+
+[tool.black]
+line-length = 120
+
+[tool.isort]
+profile = "black"
+line_length = 120
