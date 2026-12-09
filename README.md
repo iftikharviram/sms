@@ -286,6 +286,11 @@ it never has been.
 Every other school gets its own school-admin login created by the platform
 super admin — see *Schools & Platform Admin* below.
 
+The portal logins above are created **idempotently on backend startup** (right
+after the roles themselves), not by `seed.py` — so a fresh `docker compose up`
+gets all of them, and restarting never duplicates a user or overwrites a
+password you have changed.
+
 **Accountant / Principal / Registrar / Examiner / Receptionist / Transport
 Manager / Librarian** logins are ordinary users carrying those roles. The rows
 above ship for school 1; for any other school create one with `POST /api/v1/users/`
