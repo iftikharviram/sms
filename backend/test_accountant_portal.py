@@ -284,10 +284,15 @@ def main() -> None:
         )
 
         print("\n== 3. fee collection -> ledger ==")
+        # Deliberately no status filter: `status=pending` only returns invoices
+        # that are not yet due (past-due ones come back under `status=overdue`),
+        # so filtering on it makes this check depend on today's date - it went
+        # red the day after the seeded due dates passed. Any open invoice with a
+        # balance will do, which is all this section actually needs.
         r = client.get(
             f"{BASE}/fee-invoices/",
             headers=accountant,
-            params={"status": "pending", "limit": 100},
+            params={"limit": 500},
         )
         check("accountant can list invoices", r.status_code == 200, r.text[:160])
         invoice = next(
