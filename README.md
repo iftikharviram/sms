@@ -174,9 +174,14 @@ your laptop's Docker.
 One-time setup:
 
 ```powershell
-# from an elevated PowerShell, so the runner starts with Windows
-.\scripts\register-runner.ps1 -InstallService
+# from an ELEVATED PowerShell, so the runner starts with Windows
+.\scripts\register-runner.ps1 -AsService
 ```
+
+Runner releases no longer ship `svc.cmd`; running as a service is the
+`--runasservice` configure flag, which is what `-AsService` passes (and why
+elevation is required). Without it the runner only lives while its window is
+open.
 
 The repository variable `DEPLOY_ENABLED` must be `true`
 (Settings → Secrets and variables → Actions → Variables). While it is absent
