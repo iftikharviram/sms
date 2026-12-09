@@ -157,19 +157,26 @@ docker compose down -v   # deletes the database volume
 
 ### CI — every push
 
-`.github/workflows/ci.yml` runs three jobs in parallel:
+`.github/workflows/ci.yml` runs:
 
 1. **Backend tests** — `pytest tests` against a throwaway PostgreSQL 18
    service container, seeded first with `seed.py`.
 2. **Frontend** — `npx tsc --noEmit`, `npm run lint`, `npm run build`.
-3. **Docker images** — builds both Dockerfiles, so a broken `Dockerfile` or
-   `.dockerignore` is caught before it reaches your machine.
+3. **Docker images** — builds both Dockerfiles (only after 1 and 2 are green)
+   and, on `main`, publishes them to
+   `ghcr.io/iftikharviram/sms-backend` and `...-frontend`.
 
-### CD — every push to `main`
+Pull requests run the same checks but never publish.
 
-`.github/workflows/cd.yml` runs `docker compose up -d --build` on a
-**self-hosted runner** on this machine — GitHub's cloud runners cannot reach
-your laptop's Docker.
+### CD — after CI goes green on `main`
+
+`.github/workflows/cd.yml` is triggered by **CI completing successfully**
+(`workflow_run`), not by the push itself — the images only exist in GHCR once
+CI has pushed them, so deploying on a raw push would race the build.
+
+It then pulls the pre-built images and starts the stack on a **self-hosted
+runner** on this machine — GitHub's cloud runners cannot reach your laptop's
+Docker, and your link to PyPI/npm is far too slow to compile them here.
 
 One-time setup:
 
@@ -187,15 +194,22 @@ The repository variable `DEPLOY_ENABLED` must be `true`
 (Settings → Secrets and variables → Actions → Variables). While it is absent
 the deploy job reports as *skipped* instead of waiting forever for a runner.
 
-Each push then rebuilds only what changed, restarts the stack, and verifies
+Each deploy then pulls, restarts the stack, and verifies
 `http://localhost:8001/health`.
 
 ### Secrets
 
 `backend/.env` is git-ignored and holds `DATABASE_URL`, `SECRET_KEY` and
-`GOOGLE_API_KEY`. Compose reads it when present and carries on without it
-(`required: false`), so a fresh clone starts cleanly — only the AI assistant
-stays disabled until the key is supplied.
+`GOOGLE_API_KEY`. It is never committed — a scan of the whole history confirms
+it never has been.
+
+- **Locally** you keep your own copy; compose reads it when present and
+  carries on without it (`required: false`), so a fresh clone starts cleanly —
+  only the AI assistant stays disabled until the key is supplied.
+- **On deploy**, the checkout has no `.env`, so the CD job writes one from the
+  repository secrets `GOOGLE_API_KEY` and `SECRET_KEY` (Settings → Secrets and
+  variables → Actions). Without them a deploy would silently fall back to an
+  empty Gemini key and the placeholder JWT secret.
 
 ---
 
