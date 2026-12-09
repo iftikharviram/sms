@@ -33,6 +33,10 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+    # Same policy as the app containers: after a reboot Docker Desktop revives
+    # whatever has one, so without this the backend would come back and loop
+    # on a database that never starts.
+    restart: unless-stopped
 
   backend:
     # Built and pushed by CI on GitHub's runners (fast PyPI/npm there); the

@@ -24,6 +24,8 @@ A full-stack School Management System with a **FastAPI** backend, **Next.js** fr
 - **Node.js 18+** and npm
 - **PostgreSQL** (running locally on port 5432)
 - **Git**
+- **Docker** with Compose — optional; see [Docker & CI/CD](#docker--cicd) to run
+  the whole stack in containers instead of installing Postgres yourself
 
 ---
 
@@ -164,8 +166,14 @@ works in a browser on this machine. Rebuild with your machine's LAN address
 phone on the same Wi-Fi:
 
 ```bash
-NEXT_PUBLIC_API_URL=http://192.168.100.6:8001/api/v1 docker compose up -d --build
+NEXT_PUBLIC_API_URL=http://192.168.100.6:8001/api/v1 \
+PUBLIC_BASE_URL=http://192.168.100.6:3001 \
+  docker compose up -d --build
 ```
+
+`PUBLIC_BASE_URL` is separate and equally important: it is what gets printed
+into QR links on fee slips and challans, so leaving it on `localhost` produces
+codes a phone cannot open.
 
 Then open `http://192.168.100.6:3001/login` on the phone. Windows normally
 blocks inbound connections to a new port the first time — accept the Docker
