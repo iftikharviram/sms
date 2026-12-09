@@ -88,3 +88,11 @@ jobs:
       - name: Report stack status
         if: always()
         run: docker compose ps
+
+      # Every deploy replaces the two app images, leaving the previous ones
+      # dangling. On a laptop that accumulates gigabytes over months, so reclaim
+      # them once the new stack is up. Only unreferenced images are removed -
+      # anything a running container still uses (including a failed deploy's
+      # containers) is kept.
+      - name: Prune superseded images
+        run: docker image prune -f

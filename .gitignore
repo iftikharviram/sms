@@ -58,3 +58,6 @@ Thumbs.db
 
 # backend/.git belongs to a separate, unrelated repository - never embed it.
 backend/.git
+
+# Stale per-script suite transcripts (see suite_out/ above).
+_*_out.txt
