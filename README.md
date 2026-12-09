@@ -242,6 +242,21 @@ Without either, the runner only lives while its window is open — CD jobs then
 queue indefinitely rather than failing, so check the Actions tab if a deploy
 seems to be doing nothing.
 
+**The laptop must not sleep while a deploy runs.** A self-hosted runner holds
+an open websocket to GitHub; if the machine enters Modern Standby the Wi-Fi
+goes down with it and GitHub cancels the job mid-step (the pull step is where
+it has shown up, since that is the longest one). On AC power, disable sleep:
+
+```powershell
+powercfg /change standby-timeout-ac 0     # never sleep while plugged in
+powercfg /setacvalueindex SCHEME_CURRENT SUB_SLEEP HIBERNATEIDLE 0
+powercfg /setactive SCHEME_CURRENT
+```
+
+Battery behaviour is untouched — the machine still sleeps after an hour on DC.
+Revert with `powercfg /change standby-timeout-ac 3600`. A cancelled deploy is
+safe to re-run: **Actions → CD → Run workflow**.
+
 The repository variable `DEPLOY_ENABLED` must be `true`
 (Settings → Secrets and variables → Actions → Variables). While it is absent
 the deploy job reports as *skipped* instead of waiting forever for a runner.
