@@ -597,6 +597,9 @@ def _ensure_schema_migrations() -> None:
     _backfill_admission_numbers()
     _backfill_user_roles()
     _ensure_permissions()
+    # After _ensure_permissions(): the portal roles have to exist first, and
+    # seed.py never creates them (nor the demo logins that use them).
+    _ensure_demo_portal_users()
 
 
 def _backfill_user_roles() -> None:
@@ -1638,6 +1641,96 @@ def _ensure_permissions() -> None:
             "Library: book catalog, categories, issuing and returns, overdue, fines and borrowing history",
         )
         _grant_role_permissions(conn, "Librarian", LIBRARIAN_PERMISSIONS)
+
+
+def _ensure_demo_portal_users() -> None:
+    """Create the demo logins the README hands out (idempotent).
+
+    `seed.py` only makes admin, schooladmin, the teachers, students and
+    parents. The portal roles themselves are deliberately *not* seeded -
+    `_ensure_role` above creates them at startup - so their demo accounts have
+    to be created here too, once those roles exist. Without this a fresh
+    container boots with 4 of the 13 logins the README documents, leaving the
+    accountant, principal, registrar, examiner, reception, transport,
+    librarian and platform portals unreachable.
+
+    An existing username is left completely alone, so a password the operator
+    changed (or a real account that happens to share a name) survives restarts.
+    """
+    from app.core.security import hash_password
+    from app.models.role import Role
+    from app.models.school import School
+    from app.models.user import User
+
+    # username, password, first name, last name, email, portal role
+    portal_users = (
+        ("accountant1", "accountant123", "Accounts", "Officer", "accountant1@gvhs.edu", "Accountant"),
+        ("principal1", "principal123", "School", "Principal", "principal1@gvhs.edu", "Principal"),
+        ("registrar1", "registrar123", "Rida", "Registrar", "registrar1@gvhs.edu", "Registrar"),
+        ("examiner1", "examiner123", "Exam", "Controller", "examiner1@gvhs.edu", "Examiner"),
+        ("reception1", "reception123", "Rimsha", "Khan", "reception1@gvhs.edu", "Receptionist"),
+        ("transport1", "transport123", "Tina", "Transport", "transport1@gvhs.edu", "Transport Manager"),
+        ("librarian1", "librarian123", "Laura", "Librarian", "librarian1@gvhs.edu", "Librarian"),
+        ("saad", "saad123", "saad", "iftikhar", "saad@gmail.com", "Receptionist"),
+    )
+
+    db = SessionLocal()
+    try:
+        roles = {r.name: r for r in db.query(Role).all()}
+        school_id = db.query(School.id).order_by(School.id).limit(1).scalar()
+
+        # The platform super admin carries no role and no school: the structural
+        # gate on the Schools module reads `is_superuser AND school_id IS NULL`.
+        if not db.query(User.id).filter(User.username == "superadmin").first():
+            db.add(
+                User(
+                    email="superadmin@greenvalley.edu",
+                    username="superadmin",
+                    password_hash=hash_password("SuperAdmin@123"),
+                    first_name="Platform",
+                    last_name="SuperAdmin",
+                    is_active=True,
+                    is_superuser=True,
+                    school_id=None,
+                    role_id=None,
+                )
+            )
+            db.flush()
+
+        for username, password, first_name, last_name, email, role_name in portal_users:
+            if db.query(User.id).filter(User.username == username).first():
+                continue
+            role = roles.get(role_name)
+            if role is None or school_id is None:
+                # Roles arrive from _ensure_permissions() and the school from
+                # seed.py; rather than half-create a login, wait for the next boot.
+                continue
+            user = User(
+                email=email,
+                username=username,
+                password_hash=hash_password(password),
+                first_name=first_name,
+                last_name=last_name,
+                is_active=True,
+                is_superuser=False,
+                school_id=school_id,
+                role_id=role.id,
+            )
+            db.add(user)
+            db.flush()
+            if username == "saad":
+                # The multi-role demo: Receptionist (the active role_id, which
+                # the after_insert listener already copied into user_roles)
+                # plus Librarian as the second role.
+                librarian = roles.get("Librarian")
+                if librarian is not None:
+                    user.roles.append(librarian)
+        db.commit()
+    except Exception as exc:  # never block startup on a demo-data gap
+        db.rollback()
+        print(f"  [demo] portal logins skipped: {exc}")
+    finally:
+        db.close()
 
 
 def _grant_role_permissions(conn, role_name: str, codenames: list[str]) -> None:
