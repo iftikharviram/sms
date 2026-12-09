@@ -181,14 +181,28 @@ Docker, and your link to PyPI/npm is far too slow to compile them here.
 One-time setup:
 
 ```powershell
-# from an ELEVATED PowerShell, so the runner starts with Windows
+# Recommended - starts the runner AND Docker Desktop at every logon
+.\scripts\install-runner-autostart.ps1
+
+# Alternative - a real Windows service (needs an ELEVATED PowerShell)
 .\scripts\register-runner.ps1 -AsService
 ```
 
-Runner releases no longer ship `svc.cmd`; running as a service is the
+**Why logon rather than a boot-time service:** Docker Desktop has
+`AutoStart = False` and its backend service is `DEMAND_START`, so
+`docker compose` cannot work until Docker Desktop is running — which only
+happens once you sign in. A service starting at boot would beat Docker to the
+punch and every deploy would fail. The autostart script therefore brings both
+up together, and skips itself if the runner is already running or is
+installed as a service.
+
+Runner releases also no longer ship `svc.cmd`; running as a service is the
 `--runasservice` configure flag, which is what `-AsService` passes (and why
-elevation is required). Without it the runner only lives while its window is
-open.
+elevation is required).
+
+Without either, the runner only lives while its window is open — CD jobs then
+queue indefinitely rather than failing, so check the Actions tab if a deploy
+seems to be doing nothing.
 
 The repository variable `DEPLOY_ENABLED` must be `true`
 (Settings → Secrets and variables → Actions → Variables). While it is absent
