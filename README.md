@@ -159,21 +159,34 @@ docker compose down -v   # deletes the database volume
 
 ### Serve phones on your LAN
 
-`NEXT_PUBLIC_API_URL` is baked into the frontend bundle when the image is
-built, and a phone's `localhost` is the phone itself — so the default only
-works in a browser on this machine. Rebuild with your machine's LAN address
-(finders: `ipconfig` on Windows, `ip addr` on Linux/macOS) to reach it from a
-phone on the same Wi-Fi:
+`NEXT_PUBLIC_API_URL` is baked into the frontend bundle at **build** time, and
+a phone's `localhost` is the phone itself — so the default only works in a
+browser on this machine.
+
+Because CD pulls the image that CI built, a rebuild done by hand on this
+machine is overwritten by the next deploy. Set it once as a repository
+variable instead and every build serves phones:
+
+```
+Settings → Secrets and variables → Actions → Variables
+
+NEXT_PUBLIC_API_URL = http://192.168.100.6:8001/api/v1
+PUBLIC_BASE_URL     = http://192.168.100.6:3001
+```
+
+Find your address with `ipconfig` (Windows) or `ip addr` (Linux/macOS).
+`PUBLIC_BASE_URL` is separate and equally important: it is what gets printed
+into QR links on fee slips and challans, so leaving it on `localhost` produces
+codes a phone cannot open. Both are optional — unset they fall back to
+`localhost`, and CI/CD are unaffected.
+
+To try it without committing to the variable:
 
 ```bash
 NEXT_PUBLIC_API_URL=http://192.168.100.6:8001/api/v1 \
 PUBLIC_BASE_URL=http://192.168.100.6:3001 \
   docker compose up -d --build
 ```
-
-`PUBLIC_BASE_URL` is separate and equally important: it is what gets printed
-into QR links on fee slips and challans, so leaving it on `localhost` produces
-codes a phone cannot open.
 
 Then open `http://192.168.100.6:3001/login` on the phone. Windows normally
 blocks inbound connections to a new port the first time — accept the Docker

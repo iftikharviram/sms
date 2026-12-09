@@ -30,6 +30,12 @@ jobs:
       (github.event_name == 'workflow_dispatch' ||
        github.event.workflow_run.conclusion == 'success')
     runs-on: [self-hosted, docker-host]
+    env:
+      # QR links printed on fee slips and challans resolve against this.
+      # Unset/empty falls back to compose's default (http://localhost:3001)
+      # because ${VAR:-...} treats an empty value as unset; set the repository
+      # variable to http://<lan-ip>:3001 when serving phones on the LAN.
+      PUBLIC_BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
     steps:
       # Check out exactly the commit CI built and published images for, so the
       # compose file can never disagree with the images being pulled.
