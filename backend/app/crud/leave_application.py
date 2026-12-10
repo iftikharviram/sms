@@ -1,4 +1,4 @@
-from datetime import date, datetime, UTC
+from datetime import UTC, date, datetime
 
 from sqlalchemy.orm import Session
 
@@ -35,9 +35,12 @@ def get_leave_applications(
         query = query.filter(LeaveApplication.to_date >= from_date)
     if to_date is not None:
         query = query.filter(LeaveApplication.from_date <= to_date)
+    # Pending first, then newest. The `.desc()` on the boolean matters: without
+    # it Postgres sorts False before True and a long history pushes the pending
+    # rows - the ones someone still has to act on - past the limit.
     return (
         query.order_by(
-            LeaveApplication.status == "pending",
+            (LeaveApplication.status == "pending").desc(),
             LeaveApplication.created_at.desc(),
         )
         .offset(skip)
