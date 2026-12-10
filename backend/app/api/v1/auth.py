@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.deps import get_current_user
+from app.core.rate_limit import client_ip, login_failures, login_failures_per_ip
 from app.core.security import create_access_token, create_refresh_token, decode_token, hash_password, verify_password
 from app.crud.user import get_user, get_user_by_username
 from app.models.role import Role
@@ -32,10 +33,31 @@ def _require_school_active(user: User) -> None:
 
 
 @router.post("/login", response_model=TokenResponse)
-def login(data: LoginRequest, db: Session = Depends(get_db)):
+def login(data: LoginRequest, request: Request, db: Session = Depends(get_db)):
+    """Username and password in, tokens out.
+
+    Failures are counted *before* the lookup, so a guess costs a strike even
+    when no such account exists, and a correct password clears the counters
+    again. The check runs per account and per source address: the password
+    comparison itself is far too cheap to slow an attacker down, so the only
+    real defence against an online brute force is refusing to keep trying.
+    """
+    ip = client_ip(request)
+    account_key = f"{ip}:{data.username.strip().lower()}"
+    if login_failures.blocked(account_key) or login_failures_per_ip.blocked(ip):
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many failed sign-in attempts. Wait a minute and try again.",
+        )
+
     user = get_user_by_username(db, username=data.username)
     if not user or not verify_password(data.password, user.password_hash):
+        login_failures.record(account_key)
+        login_failures_per_ip.record(ip)
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+
+    login_failures.clear(account_key)
+    login_failures_per_ip.clear(ip)
     if not user.is_active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is inactive")
     _require_school_active(user)

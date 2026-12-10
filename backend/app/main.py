@@ -95,6 +95,7 @@ from app.api.v1 import (
     users,
 )
 from app.core.config import settings
+from app.core.security_headers import SecurityHeadersMiddleware
 from app.core.database import Base, SessionLocal, engine
 
 
@@ -1811,13 +1812,22 @@ async def integrity_error_handler(request: Request, exc: IntegrityError):
     )
 
 
+# The page runs on a different port than the API, so the browser has to be
+# told which origins may read responses. The list is explicit (see
+# settings.CORS_ORIGINS) and credentials are *not* allowed: auth is a bearer
+# token kept in localStorage, so there is no cookie for a foreign origin to
+# ride even if it managed to send the request.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=settings.cors_origins,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Added last so it is the outermost middleware: its hardening headers are then
+# applied to every response, including the CORS preflight replies.
+app.add_middleware(SecurityHeadersMiddleware)
 
 app.include_router(academic_years.router, prefix="/api/v1")
 app.include_router(ai.router, prefix="/api/v1")

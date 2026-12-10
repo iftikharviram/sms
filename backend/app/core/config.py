@@ -80,11 +80,42 @@ class Settings(BaseSettings):
     STT_MAX_SECONDS: int = 300            # longest clip the client will send
     STT_WARMUP_ON_START: bool = True      # load the model in the background at boot
 
+    # Browser origins allowed to call the API.
+    #
+    # The page is served from a different port than the API (3001 -> 8001), so
+    # it is cross-origin by design and CORS has to name the real origins. This
+    # list is deliberately explicit instead of "*": a wildcard together with
+    # credentials is rejected by browsers anyway, and it would silently start
+    # authorising any website the moment the app moves to cookie sessions.
+    # Comma-separated; "*" restores the old wildcard if it is ever needed.
+    CORS_ORIGINS: str = (
+        "http://localhost:3000,http://localhost:3001,"
+        "http://127.0.0.1:3000,http://127.0.0.1:3001,"
+        "http://192.168.100.6:3000,http://192.168.100.6:3001"
+    )
+
+    # Sign-in brute-force limits (see app/core/rate_limit.py). Only *failures*
+    # are counted and a correct password clears them, so a school where a few
+    # people mistype now and then never locks anyone out.
+    LOGIN_MAX_FAILURES: int = 10  # per account, per window
+    LOGIN_FAILURE_WINDOW_SECONDS: int = 60  # how long a failure stays counted
+    LOGIN_MAX_FAILURES_PER_IP: int = 30  # across all accounts, per window
+    # Set only when a reverse proxy in front of the app overwrites
+    # X-Forwarded-For. Off by default: with the app exposed directly (the
+    # current Docker setup) the header is client-supplied, so believing it
+    # would let anyone claim any address.
+    TRUST_FORWARDED_FOR: bool = False
+
     model_config = {"env_file": ".env", "case_sensitive": True}
 
     @property
     def qr_secret(self) -> str:
         return self.QR_SECRET or self.SECRET_KEY
+
+    @property
+    def cors_origins(self) -> list[str]:
+        origins = [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+        return origins or ["*"]
 
 
 settings = Settings()
