@@ -1382,19 +1382,20 @@ The **Principal / School Admin** pages pick the same screens up through
 
 ### Examination Controller Portal
 
-A **`Examiner` login** (`examiner1` / `examiner123`) gets the 13-item
+A **`Examiner` login** (`examiner1` / `examiner123`) gets the 16-item
 examination workspace (`examinerNavItems` in `sidebar.tsx`) and its own KPI
 dashboard. It owns the **exam calendar and the results chain** end to end —
 date sheets, watching marks come in, verifying award sheets, compiling and
 approving results, the grading scale and report cards — and nothing else: fees,
 salaries, users, roles, school settings, promotions, admissions and other
-schools are all outside the role's **28 permissions**.
+schools are all outside the role's **34 permissions**.
 
 | Sidebar item | Backed by |
 |---|---|
 | Dashboard | `GET /examiner/dashboard` — 12 KPI cards (exams, published, awaiting approval, published/draft date sheets, exams with no date sheet, verified vs total award sheets, corrections pending, grading bands), upcoming exams, the awaiting-sign-off queue, recent/pending sheets and permission-filtered quick actions |
 | Examinations | `/exams` (+ `/exams/[id]`) — create/edit exams and their paper list; **delete is Admin-only** (`delete_exam` is not in the role), and the direct marks-entry table on `/exams/[id]` is read-only without `create_examresult` (marks arrive through award sheets) |
-| Date Sheet | `/date-sheet` — `GET/POST /exam-schedules/`, `PATCH/DELETE /exam-schedules/{id}`, `POST /exam-schedules/publish` — one row per paper (date, start/end time, venue, notes) saved in a **single bulk upsert**; publishing refuses an empty sheet or two papers booked at the same moment (*"Two papers start at the same time …"*), and editing a published row drops it back to draft so students stop seeing it |
+| Date Sheet | `/date-sheet` — `GET/POST /exam-schedules/`, `PATCH/DELETE /exam-schedules/{id}`, `POST /exam-schedules/publish` — one row per paper (date, start/end time, venue, notes) saved in a **single bulk upsert**; publishing refuses an empty sheet or two papers booked at the same moment (*"Two papers start at the same time …"*), and editing a published row drops it back to draft so students stop seeing it. The **Scheduling rules** panel feeds the constraint solver (`POST /exam-rolls/generate-datesheet`), and every saved sheet is continuously re-checked for clashes, holidays, non-working days and gap violations |
+| Roll Numbers | `/roll-numbers` — `GET/POST /exam-rolls/{exam_id}` + `assign`, `PATCH /exam-rolls/roll/{id}` — per-examination roll numbers with an identity snapshot, then `GET /exam-rolls/{exam_id}/slips.pdf` (whole exam), `?section_id=` (one section) or `?student_id=` (one student), `GET /exam-rolls/roll/{id}/slip.pdf` and `GET /exam-rolls/my-slip.pdf` for the student's own |
 | Marks Monitoring | `/marks-monitor` — `GET /examiner/marks-monitor` (aggregate: every exam's draft/submitted/verified/correction counts + pipeline stage) and `?exam_id=` for the per-sheet drill-down (teacher, roster, marks progress, complete flag) |
 | Award Sheets | `/award-sheets` — the oversight queue over `GET /award-sheets/` with exam/status filters, per-sheet `verify`, per-exam `bulk-verify` and correction accept/reject, linking into the full workbench at `/exams/[id]/award` |
 | Result Compilation | `/result-compilation` — `POST /exams/{id}/calculate` over the **verified** sheets → totals, %, grade and position per student, then `GET /exams/{id}/results` to read them back. Compiling never publishes |
@@ -1407,12 +1408,14 @@ schools are all outside the role's **28 permissions**.
 
 Rules enforced server-side (`test_examiner_portal.py`, **179 checks**):
 
-- **The role is exactly 28 permissions** (`EXAMINER_PERMISSIONS` in
+- **The role is exactly 34 permissions** (`EXAMINER_PERMISSIONS` in
   `app/main.py`): exam CRUD without delete/publish, date-sheet view/create/
   update, award-sheet view/create/review, `manage_result` + `approve_result`,
   final-result view/manage, grade view/create/update/delete, `view_reportcard`,
-  `view_report`, and the context permissions (student, class, section, subject,
-  academic year, QR, dashboard, notice, notification). The forbidden set
+  `view_report`, the paper generator (`view/create/update_question`,
+  `view/create/update_paper`) and the context permissions (student, class,
+  section, subject, academic year, QR, dashboard, notice, notification). The
+  forbidden set
   (`delete_exam`, `publish_exam`, `create_student`, `create_parent`,
   `view_feeinvoice`, `create_feepayment`, `view_employeesalary`, `create_user`,
   `view_role`, `update_school`, `manage_promotion`, admission approvals …) is
@@ -1443,8 +1446,103 @@ Rules enforced server-side (`test_examiner_portal.py`, **179 checks**):
 - **Everything created is removed**: exams, subjects, results, award sheets
   (and their marks), schedules, extra grade bands and the school-3 probe rows
   are deleted against id floors, the seven original grade bands are restored
-  row by row, and the baseline (students 25, permissions 290, `exam_schedules`
-  0, Examiner 28) is re-checked at the end.
+  row by row, and the baseline (students 25, permissions 298, `exam_schedules`
+  0, Examiner 34) is re-checked at the end.
+
+---
+
+### Examination preparation: date sheet generation, roll numbers & slips
+
+Three tables were added for this workflow (`app/models/exam_roll.py`), all
+created automatically by `Base.metadata.create_all` on boot:
+
+| Table | Holds |
+|---|---|
+| `exam_datesheet_rules` | One row per exam: permitted weekdays, daily sessions, papers per day, the gap between papers, the difficult subjects and their longer gap, blackout dates, whether to skip holidays, and the venue stamped on every paper |
+| `school_holidays` | Named closures, school-wide, unique per date (`uq_school_holiday_date`) |
+| `exam_roll_numbers` | One row per student **per exam**: the issued `roll_number` plus a snapshot of `student_name`, `father_name`, `admission_number`, `class_name`, `section_name` and `photo` taken at registration time |
+
+**The generator is a solver, not a prompt** (`app/services/date_sheet.py`).
+It takes the paper list and the stored rules and does a depth-first search over
+`(date, session)` slots in chronological order, backtracking when a later paper
+is squeezed out, under a node cap so a pathological rule set returns an error
+instead of hanging. The constraints it enforces:
+
+- **exam days only** — weekdays from the rules, with `school_holidays` and the
+  exam's blackout dates removed;
+- **one paper per slot** — two papers can never share a `(date, start_time)`,
+  which is what the publish gate also refuses by hand;
+- **`papers_per_day`** — the daily cap, bounded by the number of sessions;
+- **`gap_days`** between papers on different dates;
+- **`hard_gap_days`** when *both* neighbouring papers are in
+  `hard_subject_ids`, so two difficult subjects are never back to back;
+- **inside the exam's own window** (`start_date` … `end_date`).
+
+Anything unsatisfiable raises `ScheduleError` with a message that names the
+fix — *"6 paper(s) need at least 6 exam day(s) … offers only 5 permitted day(s)
+… Widen the exam window, allow more weekdays, add a session, or reduce the
+gap"* — returned as **400**, never a silent partial sheet. Generation writes
+**draft** rows and upserts by subject, so notes the controller typed by hand
+survive a regeneration while every row drops back to `draft` and has to be
+published again.
+
+**Manual edits are warned about, not blocked** (`GET /exam-rolls/conflicts`).
+`severity: "error"` means the publish gate will refuse it (two papers at the
+same moment); `severity: "warning"` means legal but worth a look — a paper on a
+holiday, on a non-working weekday, two papers closer together than the rules
+allow, or more papers on one day than `papers_per_day`. Warnings rather than
+refusals on purpose: the generator already avoids all of them, so reaching one
+means the controller moved it deliberately, and a school that really does sit
+a paper on a declared holiday should be able to.
+
+**Roll numbers are issued per examination (Option B).** `students.roll_number`
+stays the permanent section roll used by attendance and award sheets, and the
+number printed on a slip belongs to that exam alone — a monthly test and the
+annual exam can each number from 001. With `preserve: true` (the default) an
+already-issued roll is never moved by a regeneration; a student admitted after
+the slips went out gets the next free number. `preserve: false` is an explicit
+fresh allocation. Uniqueness is enforced in the database
+(`uq_exam_roll_number`, `uq_exam_roll_student`) and again on a manual edit.
+Numbering is `class_code` (`CLS06` → `06001`), a `custom` prefix, or a plain
+sequence, with a configurable start and padding.
+
+**Slips** (`app/services/roll_slip_pdf.py`, ReportLab A4) carry the school name
+and address, a photo frame (the student's picture when one is on file, space to
+affix one otherwise), name / father / class-section / admission number, the roll
+number set large, the **published** date sheet as a date–day–subject–time
+table, five hall instructions, a QR that reuses the existing student QR
+(`qr_url_for`), and the Examination Controller + Principal signature lines. A
+controller printing before publication sees the draft dates; a student fetching
+their own only ever gets published rows. `GET /exam-rolls/my-slip.pdf` is
+reachable with `view_ownstudent`, so `/my-date-sheet` gives students and parents
+both the published papers and their own slip.
+
+**Unpaid fees never block a slip unless the campus opts in**
+(`schools.exam_slip_withhold_unpaid`, default `FALSE`, wired through
+`GET/PATCH /school-settings/exam-slips` and the **Settings → Roll Slips &
+Unpaid Fees** switch). On the default a defaulter is served exactly like
+anyone else. Switched on, only a slip aimed at *one* student is withheld -
+their own `my-slip.pdf`, a `slips.pdf?student_id=` run, or
+`roll/{id}/slip.pdf` - and it comes back **403** with the balance named
+(*"Fees outstanding: 48,000.00. This campus withholds roll slips until the
+balance is cleared …"*). The controller's whole-exam and section print runs
+are deliberately never gated, so the switch cannot stop a school printing the
+hall's slips, and clearing the balance releases the next fetch immediately -
+nothing about it is cached.
+
+Permissions reuse `view/create/update_datesheet` — roll numbers and slips are
+steps 4 and 5 of the same preparation workflow — so no codename was added and
+the Examiner's exact permission set assertion is untouched. The useful
+consequence: the Principal's read-only `view_datesheet` means they can download
+slips but cannot regenerate them.
+
+Verified by `test_exam_prep.py` (**68 checks**, floor-based cleanup): rules
+round-trip, the infeasible window failing with an actionable message, a
+generated sheet landing inside the window with no Sunday paper and no shared
+slot, holiday avoidance, conflict reporting after a hand-edit, roll stability
+across a regeneration, duplicate-roll refusal, single/bulk/student slip PDFs,
+the fee gate defaulting to off, withholding and releasing a student's slip
+while the print runs keep working, and 403/404 for students and other schools.
 
 ---
 

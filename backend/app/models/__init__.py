@@ -17,6 +17,7 @@ from app.models.class_progression import ClassProgression
 from app.models.employee import EmployeeLeave, EmployeeSalary, EmployeeSalaryPolicy
 from app.models.exam import Exam, ExamSubject
 from app.models.exam_result import ExamResult
+from app.models.exam_roll import ExamDateSheetRule, ExamRollNumber, SchoolHoliday
 from app.models.exam_schedule import ExamSchedule
 from app.models.expense import Expense
 from app.models.expense_category import ExpenseCategory
@@ -111,7 +112,9 @@ __all__ = [
     "EmployeeSalary",
     "EmployeeSalaryPolicy",
     "Exam",
+    "ExamDateSheetRule",
     "ExamResult",
+    "ExamRollNumber",
     "ExamSubject",
     "Expense",
     "ExpenseCategory",
@@ -153,6 +156,7 @@ __all__ = [
     "School",
     "SchoolClass",
     "SchoolDay",
+    "SchoolHoliday",
     "Section",
     "SectionSubject",
     "Student",

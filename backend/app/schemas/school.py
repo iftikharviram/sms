@@ -43,6 +43,9 @@ class SchoolUpdate(BaseModel):
     # Registrar Portal: TRUE = the Principal/School Admin gives the final
     # yes on an admission, FALSE = the Registrar may approve directly.
     admission_requires_approval: bool | None = None
+    # Examination slips: TRUE = withhold a student's own slip while their fee
+    # balance is outstanding. FALSE (default) = slips are never withheld.
+    exam_slip_withhold_unpaid: bool | None = None
     # Instruction medium (`english` | `urdu`): the DEFAULT new questions and
     # papers inherit. It never rewrites questions already in the bank - that
     # is what lets a bilingual campus keep both.

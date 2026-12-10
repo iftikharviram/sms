@@ -25,6 +25,15 @@ export interface AutoBillingSettings {
   enabled: boolean
 }
 
+/**
+ * Whether this campus withholds a student's roll slip while fees are owed.
+ * OFF by default: an unpaid fee must never stop a student sitting an exam or
+ * collecting their slip unless the school has opted in.
+ */
+export interface ExamSlipSettings {
+  withhold_unpaid: boolean
+}
+
 /** The campus's instruction medium - the default new questions/papers take. */
 export interface MediumSettings {
   medium: Medium
@@ -3087,6 +3096,110 @@ export interface ExamScheduleItemInput {
 export interface ExamSchedulePayload {
   exam_id: number
   items: ExamScheduleItemInput[]
+}
+
+// ---------------------------------------------------------------------------
+// Examination preparation: scheduling rules, generation, roll numbers, slips
+// ---------------------------------------------------------------------------
+
+/** One daily sitting of the exam (a session has a start and an end). */
+export interface ExamSessionSlot {
+  label: string
+  start: string
+  end: string
+}
+
+/**
+ * The controller's scheduling policy for one exam. The generator obeys these
+ * exactly - nothing is inferred, so what is stored here is what is enforced.
+ */
+export interface ExamDateSheetRules {
+  id?: number | null
+  exam_id: number
+  school_id: number
+  /** 0 = Monday .. 6 = Sunday. */
+  exam_days: number[]
+  sessions: ExamSessionSlot[]
+  papers_per_day: number
+  gap_days: number
+  hard_subject_ids: number[]
+  hard_gap_days: number
+  blackout_dates: string[]
+  skip_holidays: boolean
+  venue: string | null
+  created_at?: string | null
+  updated_at?: string | null
+}
+
+/** One placement the generator proposes. */
+export interface ScheduledPaper {
+  subject_id: number
+  subject_name: string | null
+  exam_date: string
+  day_name: string
+  start_time: string | null
+  end_time: string | null
+  venue: string | null
+  notes: string | null
+}
+
+export interface DateSheetGenerateResult {
+  exam_id: number
+  entries: ScheduledPaper[]
+  warnings: string[]
+  window_days: number
+  exam_days_used: number
+}
+
+/** A problem in a saved date sheet: `error` blocks publish, `warning` advises. */
+export interface ScheduleConflict {
+  severity: "error" | "warning"
+  subject_id: number | null
+  message: string
+}
+
+/** A student's roll number in one examination, with its identity snapshot. */
+export interface ExamRollNumber {
+  id: number
+  exam_id: number
+  student_id: number
+  roll_number: string
+  student_name: string
+  father_name: string | null
+  admission_number: string | null
+  student_no: string | null
+  class_id: number | null
+  section_id: number | null
+  class_name: string | null
+  section_name: string | null
+  assigned_at: string | null
+}
+
+export interface RollAssignSettings {
+  prefix_mode: "class_code" | "custom" | "none"
+  prefix: string
+  class_prefix_len: number
+  start: number
+  padding: number
+  preserve: boolean
+  student_ids: number[]
+}
+
+export interface RollAssignResult {
+  exam_id: number
+  assigned: number
+  preserved: number
+  skipped: number
+  entries: ExamRollNumber[]
+}
+
+/** A named closure the date-sheet generator must not schedule into. */
+export interface SchoolHoliday {
+  id: number
+  school_id: number
+  holiday_date: string
+  name: string
+  reason: string | null
 }
 
 export interface ExaminerExamBrief {

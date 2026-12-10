@@ -8,10 +8,10 @@ import { apiErrorMessage, cn } from "@/lib/utils"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import Button from "@/components/ui/button"
 import Input from "@/components/ui/input"
-import type { AutoBillingSettings, Medium, MediumSettings, StudentPortalSettings } from "@/lib/types"
+import type { AutoBillingSettings, ExamSlipSettings, Medium, MediumSettings, StudentPortalSettings } from "@/lib/types"
 import { AcademicYears } from "@/components/settings/academic-years"
 import { MediumToggle } from "@/components/ui/medium-toggle"
-import { Eye, EyeOff, User, KeyRound, CalendarClock, Languages } from "lucide-react"
+import { Eye, EyeOff, User, KeyRound, CalendarClock, Languages, Ticket } from "lucide-react"
 import { toast } from "sonner"
 
 export default function SettingsPage() {
@@ -64,6 +64,29 @@ export default function SettingsPage() {
       )
     },
     onError: (err) => toast.error(apiErrorMessage(err, "Failed to update automatic billing")),
+  })
+
+  // Roll slips vs unpaid fees. OFF by default on purpose: an unpaid fee must
+  // never auto-block a slip, so a campus has to opt in before a defaulter is
+  // refused their own PDF.
+  const slipQ = useQuery({
+    queryKey: ["school-settings", "exam-slips"],
+    queryFn: () => schoolSettingsApi.examSlips().then((r) => r.data as ExamSlipSettings),
+    enabled: managesSchool,
+  })
+  const withholdSlips = slipQ.data?.withhold_unpaid ?? false
+
+  const toggleSlipMutation = useMutation({
+    mutationFn: (withhold_unpaid: boolean) => schoolSettingsApi.updateExamSlips({ withhold_unpaid }),
+    onSuccess: (res) => {
+      queryClient.setQueryData(["school-settings", "exam-slips"], res.data)
+      toast.success(
+        res.data.withhold_unpaid
+          ? "Students with outstanding fees will be refused their roll slip"
+          : "Roll slips are never withheld for unpaid fees"
+      )
+    },
+    onError: (err) => toast.error(apiErrorMessage(err, "Failed to update the roll slip setting")),
   })
 
   // Instruction medium: the DEFAULT new questions and papers inherit. It does
@@ -250,6 +273,53 @@ export default function SettingsPage() {
             </div>
             {autoBillingQ.isError && (
               <p className="text-xs text-red-600">Could not load the automatic billing setting.</p>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      {/* Roll slips: OFF on purpose. The examination rules say an unpaid fee
+          must never auto-block a slip, so withholding is a campus opt-in. */}
+      {managesSchool && (
+        <Card>
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Ticket className={cn("w-5 h-5", withholdSlips ? "text-amber-600" : "text-gray-400")} />
+              <h2 className="font-semibold">Roll Slips &amp; Unpaid Fees</h2>
+            </div>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-sm font-medium text-gray-900">Withhold a slip while fees are owed</p>
+                <p className="text-xs text-gray-500 mt-1">
+                  {withholdSlips
+                    ? "On: a student with an outstanding fee balance is refused their own slip PDF until the dues clear. The controller's bulk and section print runs are unaffected."
+                    : "Off (default): every issued student gets their slip, whatever the fee ledger says. Unpaid fees never block an exam slip."}
+                </p>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={withholdSlips}
+                aria-label="Withhold roll slips while fees are owed"
+                disabled={slipQ.isLoading || toggleSlipMutation.isPending}
+                onClick={() => toggleSlipMutation.mutate(!withholdSlips)}
+                className={cn(
+                  "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer disabled:opacity-50",
+                  withholdSlips ? "bg-amber-500" : "bg-gray-300"
+                )}
+              >
+                <span
+                  className={cn(
+                    "inline-block h-5 w-5 transform rounded-full bg-white transition-transform",
+                    withholdSlips ? "translate-x-5" : "translate-x-0.5"
+                  )}
+                />
+              </button>
+            </div>
+            {slipQ.isError && (
+              <p className="text-xs text-red-600">Could not load the roll slip setting.</p>
             )}
           </CardContent>
         </Card>

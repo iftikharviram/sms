@@ -769,6 +769,9 @@ export const schoolSettingsApi = {
     api.patch("/school-settings/student-portal", data),
   autoBilling: () => api.get("/school-settings/auto-billing"),
   updateAutoBilling: (data: { enabled: boolean }) => api.patch("/school-settings/auto-billing", data),
+  /** Withhold a student's roll slip while their fee balance is outstanding. */
+  examSlips: () => api.get("/school-settings/exam-slips"),
+  updateExamSlips: (data: { withhold_unpaid: boolean }) => api.patch("/school-settings/exam-slips", data),
   /** The school's instruction medium (english | urdu) - the default for new content. */
   medium: () => api.get("/school-settings/medium"),
   updateMedium: (data: { medium: string }) => api.patch("/school-settings/medium", data),
@@ -1373,6 +1376,47 @@ export const examSchedulesApi = {
   /** Published sheets of the logged-in student's (or child's) class. */
   student: () => api.get("/exam-schedules/student"),
   sections: (classId: number) => api.get("/exam-schedules/sections", { params: { class_id: classId } }),
+}
+
+/**
+ * The Examination preparation desk: scheduling rules, the constraint solver,
+ * per-exam roll numbers and the admit-card PDFs.
+ */
+export const examRollsApi = {
+  rules: (examId: number) => api.get(`/exam-rolls/rules/${examId}`),
+  saveRules: (examId: number, data: unknown) => api.put(`/exam-rolls/rules/${examId}`, data),
+  generate: (data: { exam_id: number; rules?: unknown }) =>
+    api.post("/exam-rolls/generate-datesheet", data),
+  /** What is wrong with the sheet as saved: blocking errors and advisories. */
+  conflicts: (examId: number) => api.get("/exam-rolls/conflicts", { params: { exam_id: examId } }),
+  rolls: (examId: number) => api.get(`/exam-rolls/${examId}`),
+  assign: (examId: number, data: unknown) => api.post(`/exam-rolls/${examId}/assign`, data),
+  updateRoll: (rollId: number, data: { roll_number: string }) =>
+    api.patch(`/exam-rolls/roll/${rollId}`, data),
+  clear: (examId: number) => api.delete(`/exam-rolls/${examId}`),
+  /** Bulk PDF for a whole exam, one section, or one student. */
+  slipsPdf: (examId: number, opts?: { studentId?: number; sectionId?: number; qr?: boolean }) =>
+    api.get(`/exam-rolls/${examId}/slips.pdf`, {
+      params: {
+        ...(opts?.studentId ? { student_id: opts.studentId } : {}),
+        ...(opts?.sectionId ? { section_id: opts.sectionId } : {}),
+        qr: opts?.qr ?? true,
+      },
+      responseType: "blob",
+    }),
+  slipPdf: (rollId: number, qr = true) =>
+    api.get(`/exam-rolls/roll/${rollId}/slip.pdf`, { params: { qr }, responseType: "blob" }),
+  /** The logged-in student's (or a parent's child's) own slip. */
+  mySlipPdf: (examId: number) =>
+    api.get("/exam-rolls/my-slip.pdf", { params: { exam_id: examId }, responseType: "blob" }),
+}
+
+/** Closures the date-sheet generator refuses to schedule into. */
+export const holidaysApi = {
+  list: () => api.get("/holidays/"),
+  create: (data: { holiday_date: string; name: string; reason?: string | null }) =>
+    api.post("/holidays/", data),
+  remove: (id: number) => api.delete(`/holidays/${id}`),
 }
 
 /** The per-school grading scale behind every report card. */

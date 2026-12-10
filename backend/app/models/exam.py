@@ -35,6 +35,7 @@ class Exam(Base, TimestampMixin):
     subjects = relationship("ExamSubject", back_populates="exam", cascade="all, delete-orphan")
     results = relationship("Result", back_populates="exam", cascade="all, delete-orphan")
     schedules = relationship("ExamSchedule", cascade="all, delete-orphan")
+    roll_numbers = relationship("ExamRollNumber", back_populates="exam", cascade="all, delete-orphan")
 
     @property
     def class_name(self) -> str | None:

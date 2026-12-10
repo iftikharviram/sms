@@ -25,6 +25,7 @@ from app.api.v1 import (
     concession_policies,
     dashboard,
     employee,
+    exam_rolls,
     exam_schedules,
     examiner,
     exams,
@@ -567,6 +568,9 @@ def _ensure_schema_migrations() -> None:
         # School config: when TRUE only a holder of `manage_admission`
         # (Principal / School Admin) may approve an admission.
         'ALTER TABLE "schools" ADD COLUMN IF NOT EXISTS admission_requires_approval BOOLEAN NOT NULL DEFAULT FALSE',
+        # Examination slips vs unpaid fees. Default FALSE: an unpaid fee must
+        # never auto-block a slip, so withholding is a campus opt-in.
+        'ALTER TABLE "schools" ADD COLUMN IF NOT EXISTS exam_slip_withhold_unpaid BOOLEAN NOT NULL DEFAULT FALSE',
         # Examination Controller sign-off: recorded when compiled results are
         # approved, before publication. NULL = never approved (legacy exams).
         'ALTER TABLE "exams" ADD COLUMN IF NOT EXISTS approved_by INTEGER REFERENCES users(id) ON DELETE SET NULL',
@@ -1828,6 +1832,8 @@ app.include_router(employee.router, prefix="/api/v1")
 app.include_router(classes.router, prefix="/api/v1")
 app.include_router(exams.router, prefix="/api/v1")
 app.include_router(exam_schedules.router, prefix="/api/v1")
+app.include_router(exam_rolls.router, prefix="/api/v1")
+app.include_router(exam_rolls.holiday_router, prefix="/api/v1")
 app.include_router(examiner.router, prefix="/api/v1")
 app.include_router(final_results.router, prefix="/api/v1")
 app.include_router(reports.router, prefix="/api/v1")

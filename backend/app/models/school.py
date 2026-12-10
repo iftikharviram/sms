@@ -33,6 +33,11 @@ class School(Base, TimestampMixin):
     # Registrar Portal: when TRUE the Registrar's approval only moves an
     # application to `approved`-pending - the Principal/Admin must approve.
     admission_requires_approval: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    # Examination slips vs unpaid fees. FALSE (the default) = an unpaid fee
+    # never stops a student getting their roll slip; TRUE = a campus with
+    # outstanding dues is refused its own slip PDF until the balance clears.
+    # Opt-in only: withholding a slip is a policy decision, never a default.
+    exam_slip_withhold_unpaid: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
     # Instruction medium: `english` | `urdu`. A school teaches in one of them,
     # so this is the DEFAULT every new question and paper inherits - a teacher
     # at an Urdu-medium school never has to pick it. The bank itself is

@@ -189,6 +189,48 @@ def update_auto_billing_settings(
     return AutoBillingSettings(enabled=bool(school.auto_billing_enabled))
 
 
+class ExamSlipSettings(BaseModel):
+    """Whether an outstanding fee balance may withhold a student's roll slip.
+
+    Default FALSE on purpose: the examination rules say unpaid fees must never
+    auto-block a slip, so a campus has to opt in before a defaulter is refused
+    their own PDF. Only the student-facing download is affected - the
+    controller's bulk and section print runs always work.
+    """
+
+    withhold_unpaid: bool = False
+
+
+@router.get("/exam-slips", response_model=ExamSlipSettings)
+def read_exam_slip_settings(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    school = get_school(db, _require_school(current_user))
+    if not school:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="School not found")
+    return ExamSlipSettings(withhold_unpaid=bool(school.exam_slip_withhold_unpaid))
+
+
+@router.patch("/exam-slips", response_model=ExamSlipSettings)
+def update_exam_slip_settings(
+    data: ExamSlipSettings,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_permission("update_school")),
+):
+    school = get_school(db, _require_school(current_user))
+    if not school:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="School not found")
+    update_school(db, school, SchoolUpdate(exam_slip_withhold_unpaid=data.withhold_unpaid))
+    logger.info(
+        "exam slip withholding %s for school=%s by user=%s",
+        "ENABLED" if data.withhold_unpaid else "disabled",
+        school.id,
+        current_user.id,
+    )
+    return ExamSlipSettings(withhold_unpaid=bool(school.exam_slip_withhold_unpaid))
+
+
 class BillingRunOut(BaseModel):
     """One row of the monthly billing audit trail."""
 

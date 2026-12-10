@@ -93,6 +93,8 @@ export const TINT_BY_HREF: Record<string, Hue> = {
   "/registrar-reports": "sky",
   // examinations
   "/date-sheet": "amber",
+  "/roll-numbers": "cyan",
+  "/my-date-sheet": "cyan",
   "/question-bank": "violet",
   "/paper-generator": "indigo",
   "/marks-monitor": "orange",

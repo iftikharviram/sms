@@ -56,6 +56,7 @@ import {
   Library,
   Globe,
   FileText,
+  Ticket,
 } from "lucide-react"
 import { hueFor, type Hue } from "@/lib/theme"
 
@@ -145,6 +146,10 @@ const navItems: NavItem[] = [
   // into one workflow, so they sit together beside Exams.
   { href: "/question-bank", label: "Question Bank", icon: Library, perm: "view_question" },
   { href: "/paper-generator", label: "Paper Generator", icon: FileText, perm: "view_paper" },
+  // The examination preparation workflow, gated on the date-sheet codenames
+  // both halves of it share.
+  { href: "/date-sheet", label: "Date Sheet", icon: CalendarClock, perm: "view_datesheet" },
+  { href: "/roll-numbers", label: "Roll Numbers", icon: Ticket, perm: "view_datesheet" },
   { href: "/final-results", label: "Final Results", icon: Trophy, perm: "view_finalresult" },
   { href: "/promotions", label: "Promotions", icon: TrendingUp, perm: "view_promotion" },
   { href: "/fees", label: "Fees", icon: Banknote, perm: "view_feeinvoice" },
@@ -231,6 +236,8 @@ const principalNavItems: NavItem[] = [
   { href: "/paper-generator", label: "Paper Generator", icon: FileText },
   { href: "/final-results", label: "Final Results", icon: Trophy },
   { href: "/report-cards", label: "Report Cards", icon: FileCheck2 },
+  // Read-only for the Principal: download the slips, cannot re-issue them.
+  { href: "/roll-numbers", label: "Roll Numbers", icon: Ticket },
   { href: "/promotions", label: "Promotions", icon: TrendingUp },
   { href: "/transfers", label: "Transfers", icon: ArrowRightLeft },
   { href: "/admissions", label: "Admissions", icon: UserPlus },
@@ -283,6 +290,9 @@ const examinerNavItems: NavItem[] = [
   { href: "/question-bank", label: "Question Bank", icon: Library },
   { href: "/paper-generator", label: "Paper Generator", icon: FileText },
   { href: "/date-sheet", label: "Date Sheet", icon: CalendarClock },
+  // Steps 4 and 5 of the same preparation workflow: number the candidates,
+  // then print the slips they carry into the hall.
+  { href: "/roll-numbers", label: "Roll Numbers", icon: Ticket },
   { href: "/marks-monitor", label: "Marks Monitoring", icon: ClipboardCheck },
   { href: "/award-sheets", label: "Award Sheets", icon: FileCheck2 },
   { href: "/result-compilation", label: "Result Compilation", icon: Award },
@@ -455,6 +465,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         { href: "/attendance/leave", label: "Apply Leave", icon: CalendarPlus },
         { href: "/attendance", label: "My Attendance", icon: ClipboardCheck },
         { href: "/myexams", label: "My Results", icon: FileSpreadsheet },
+        { href: "/my-date-sheet", label: "Date Sheet & Slip", icon: Ticket },
         { href: "/timetable", label: "My Timetable", icon: CalendarClock },
         ...(showFees ? [{ href: "/fees", label: "My Fees", icon: Banknote }] : []),
       ]
@@ -469,6 +480,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           { href: "/attendance/leave", label: "Apply Leave", icon: CalendarPlus },
           { href: "/attendance", label: "My Attendance", icon: ClipboardCheck },
           { href: "/myexams", label: "My Results", icon: FileSpreadsheet },
+          { href: "/my-date-sheet", label: "Date Sheet & Slip", icon: Ticket },
           { href: "/timetable", label: "My Timetable", icon: CalendarClock },
           { href: "/fees", label: "My Fees", icon: Banknote },
           ...(hasPerm("view_ownriskalert") ? [{ href: "/risk-alerts", label: "My Child's Alerts", icon: AlertTriangle }] : []),
