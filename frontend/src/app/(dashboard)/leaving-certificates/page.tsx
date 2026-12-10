@@ -161,7 +161,9 @@ function LeavingCertificatesPageInner() {
     mutationFn: (id: number) => registrarApi.certificates.get(id, "pdf"),
     onSuccess: (res, id) => {
       const row = (certificates ?? []).find((c) => c.id === id)
-      downloadBlob(res.data, `${row?.certificate_number ?? `certificate-${id}`}.pdf`)
+      // Requested with responseType: "blob", so the body really is a Blob -
+      // the type just cannot know that from the union above.
+      downloadBlob(res.data as Blob, `${row?.certificate_number ?? `certificate-${id}`}.pdf`)
     },
     onError: (err) => toast.error(apiErrorMessage(err, "Could not download the certificate")),
   })

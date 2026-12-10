@@ -1,5 +1,52 @@
 import type { NextConfig } from "next";
 
+// The page and the API are different origins (3001 -> 8001), so the CSP has to
+// name the API explicitly or every fetch and every student photo dies. Built
+// from the same env var the app itself reads, so policy and reality cannot
+// drift apart.
+const apiOrigin = (() => {
+  try {
+    return new URL(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001/api/v1").origin;
+  } catch {
+    return "http://localhost:8001";
+  }
+})();
+
+// `ws:`/`wss:` only in dev, where the bundler needs them for HMR.
+const dev = process.env.NODE_ENV === "development";
+const connectSrc = ["'self'", apiOrigin, ...(dev ? ["ws:", "wss:"] : [])].join(" ");
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // Next.js ships its hydration payload as inline <script>, which is why
+  // script-src cannot drop 'unsafe-inline' without moving to per-request
+  // nonces. It still stops the payload an injected tag usually carries: an
+  // external <script src=...>, a rewritten <base>, a form posting off-site.
+  "script-src 'self' 'unsafe-inline'",
+  // Inline styles are how Tailwind's classes reach the page.
+  "style-src 'self' 'unsafe-inline'",
+  // blob: covers the upload previews and the generated downloads.
+  `img-src 'self' data: blob: ${apiOrigin}`,
+  "font-src 'self' data:",
+  `connect-src ${connectSrc}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  // No legitimate page frames this app; this is the clickjacking half of it.
+  "frame-ancestors 'none'",
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=()",
+  },
+];
+
 const nextConfig: NextConfig = {
   // Emit .next/standalone/ so the Docker runtime image can run `node server.js`
   // without shipping the whole node_modules tree.
@@ -22,6 +69,12 @@ const nextConfig: NextConfig = {
     ],
     unoptimized: true,
   },
+  headers: async () => [
+    {
+      source: "/(.*)",
+      headers: securityHeaders,
+    },
+  ],
 };
 
 export default nextConfig;

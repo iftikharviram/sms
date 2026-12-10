@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query"
+import type { AxiosResponse } from "axios"
 import { leaveApplicationsApi } from "@/lib/api"
 import { Card, CardContent } from "@/components/ui/card"
 import Button from "@/components/ui/button"
@@ -38,7 +39,17 @@ export function TeacherLeaveManager() {
   })
 
   const reviewMutation = useMutation({
-    mutationFn: ({ id, kind, remarks }: { id: number; kind: ReviewKind; remarks: string }) => {
+    // Spelled out: approve and reject send differently-typed bodies, so the
+    // inferred return type is a union that no single TData can satisfy.
+    mutationFn: ({
+      id,
+      kind,
+      remarks,
+    }: {
+      id: number
+      kind: ReviewKind
+      remarks: string
+    }): Promise<AxiosResponse<unknown>> => {
       if (kind === "approve") return leaveApplicationsApi.approve(id, remarks)
       return leaveApplicationsApi.reject(id, remarks)
     },

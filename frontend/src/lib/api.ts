@@ -1,4 +1,4 @@
-import axios from "axios"
+import axios, { type AxiosResponse } from "axios"
 import type { PromotionItem, SchoolAccountType } from "./types"
 
 const api = axios.create({
@@ -1303,7 +1303,12 @@ export const registrarApi = {
 
   certificates: {
     list: (params?: { type?: string }) => api.get("/registrar/certificates", { params }),
-    get: (id: number, format: "json" | "pdf" = "json") =>
+    // The return type is spelled out because the two branches of the ternary
+    // infer different response types (one sends `responseType: "blob"`), and
+    // that union escapes to every caller - which then fails to satisfy a
+    // consumer expecting a single response shape. `unknown` rather than `any`
+    // so callers have to say what they expect the body to be.
+    get: (id: number, format: "json" | "pdf" = "json"): Promise<AxiosResponse<unknown>> =>
       format === "pdf"
         ? api.get(`/registrar/certificates/${id}`, { params: { format }, responseType: "blob" })
         : api.get(`/registrar/certificates/${id}`, { params: { format } }),
