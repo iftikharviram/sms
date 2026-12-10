@@ -1,4 +1,6 @@
 """End-to-end test for the Inventory module (items, cash sales, credit khata posting)."""
+from datetime import date
+
 import requests
 
 BASE = "http://localhost:8000/api/v1"
@@ -82,7 +84,10 @@ r = requests.post(f"{BASE}/inventory/sales", headers=H, json={
     "payment_type": "credit",
     "student_id": student["id"],
     "items": [{"item_id": nb["id"], "quantity": 5}],
-    "sale_date": "2026-11-08",
+    # Must be inside the current month: sales_this_month filters on it, and the
+    # khata invoice's due date (sale + 30 days) has to stay in the future or
+    # the invoice is reported overdue rather than pending.
+    "sale_date": date.today().isoformat(),
 }, timeout=15)
 check("create credit sale", r.status_code == 201, f"{r.status_code} {r.text[:300]}")
 credit_sale = r.json() if r.status_code == 201 else {}
