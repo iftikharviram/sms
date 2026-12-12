@@ -12,8 +12,11 @@ only, last-superadmin demote/deactivate guards, cannot delete yourself) ->
 support tickets (CRUD, resolved_at stamping) -> tenant suspension end to
 end (login + refresh + existing token all 403 with the exact string, the
 platform superadmin stays exempt) -> dashboard KPIs compared field-by-field
-against SQL while the suite's data is live -> full cleanup with every table
-back to its floor and the 290/11/65/25 baselines intact. Re-runnable.
+against SQL while the suite's data is live -> the subscribed-schools roster
+(every school with its active-student headcount and date of subscription,
+compared field-by-field against SQL, plus its status/search filters and the
+platform gate covering it) -> full cleanup with every table back to its floor
+and the 298/11/66/25 baselines intact. Re-runnable.
 """
 
 import sys
@@ -378,6 +381,30 @@ def _run() -> None:
     r = client.get(f"{BASE}/platform/dashboard", headers=superadmin)
     check("superadmin reaches the dashboard", r.status_code == 200, r.status_code)
 
+    # The roster at baseline: the seed creates plans but no subscriptions, so
+    # every school must still be listed with a null date of subscription. A
+    # tenant nobody has signed up is the row an operator most needs to see -
+    # hiding it behind an inner join would make an unbilled school vanish.
+    r = client.get(f"{BASE}/platform/schools", headers=superadmin)
+    check("roster reaches 200", r.status_code == 200, r.status_code)
+    base_roster = r.json()
+    check(
+        "baseline roster lists both schools",
+        [row["school_id"] for row in base_roster["schools"]] == [3, 1],
+        [(row["school_id"], row["name"]) for row in base_roster["schools"]],
+    )
+    check(
+        "baseline roster has no subscription dates yet",
+        base_roster["subscribed"] == 0
+        and all(row["start_date"] is None and row["plan_name"] is None for row in base_roster["schools"]),
+        [(row["code"], row["start_date"], row["plan_name"]) for row in base_roster["schools"]],
+    )
+    check(
+        "baseline roster counts the 25 active students",
+        base_roster["active_students"] == 25 and base_roster["schools"][1]["active_students"] == 25,
+        (base_roster["active_students"], [row["active_students"] for row in base_roster["schools"]]),
+    )
+
     # Nobody else gets in - same exact string on every platform route.
     # Probes are chosen so that even a broken gate cannot leave residue:
     # unknown ids, the suite's own markers, no real suspend target.
@@ -393,6 +420,7 @@ def _run() -> None:
         ("POST", "/platform/plans", {"code": PLAN_CODE, "name": "Probe", "monthly_fee": 1}),
         ("POST", "/platform/subscriptions", {"school_id": 1, "plan_id": 1, "notes": SUITE_NOTE}),
         ("POST", "/platform/invoices/generate", {"period_month": CUR_MONTH.isoformat()}),
+        ("GET", "/platform/schools", None),
         ("POST", "/platform/schools/999/suspend", None),
         ("GET", "/platform/users", None),
         (
@@ -421,7 +449,12 @@ def _run() -> None:
             )
             if not (r.status_code == 403 and r.json().get("detail") == GATE):
                 bad.append((method, path, r.status_code, r.text[:80]))
-        check(f"gate refuses {label} on all 11 routes", not bad, bad)
+        check(f"gate refuses {label} on all 12 routes", not bad, bad)
+
+    # No token at all is a different refusal from a wrong identity: 401, not
+    # the platform's 403 string.
+    r = client.get(f"{BASE}/platform/schools")
+    check("roster refuses anonymous with 401", r.status_code == 401, r.status_code)
 
     # ============================ 2. price list ========================== #
     print("\n=== 2. Subscription plans (the price list) ===")
@@ -1034,6 +1067,93 @@ def _run() -> None:
         row3,
     )
     check("school rows carry the real student count", row1["students"] == 25, row1["students"])
+
+    # ------------------- the subscribed-schools roster ------------------- #
+    # The operator's list: every school with its active-student headcount and
+    # its date of subscription. Suite data is still live here, so both schools
+    # hold a subscription and school 1's dates are real values to compare.
+    r = client.get(f"{BASE}/platform/schools", headers=superadmin)
+    check("roster 200", r.status_code == 200, r.text[:200])
+    roster = r.json()
+    rrows = {row["school_id"]: row for row in roster["schools"]}
+    check("roster lists both schools", set(rrows) == {1, 3}, sorted(rrows))
+    check(
+        "roster totals describe the rows shown",
+        roster["total_schools"] == 2
+        and roster["subscribed"] == 2
+        and roster["active_students"] == sum(row["active_students"] for row in roster["schools"]),
+        (roster["total_schools"], roster["subscribed"], roster["active_students"]),
+    )
+
+    # A headcount is only trustworthy compared against the query it claims
+    # to mirror - the same `enrollment_status = 'active'` definition the
+    # student lists use.
+    want_active = {
+        int(school_id): int(n)
+        for school_id, n in db_rows(
+            "SELECT school_id, count(*) FROM students" " WHERE enrollment_status = 'active' GROUP BY school_id"
+        )
+    }
+    check(
+        "roster active_students match SQL per school",
+        all(row["active_students"] == want_active.get(row["school_id"], 0) for row in roster["schools"]),
+        [(row["school_id"], row["active_students"], want_active.get(row["school_id"], 0)) for row in roster["schools"]],
+    )
+    check("school 1 shows its 25 active students", rrows[1]["active_students"] == 25, rrows[1]["active_students"])
+    check(
+        "school 3 shows 0 active students",
+        rrows[3]["active_students"] == 0,
+        rrows[3]["active_students"],
+    )
+
+    # The date of subscription is the subscription's own start_date, echoed.
+    want_start = {
+        int(school_id): start.isoformat() if start else None
+        for school_id, start in db_rows("SELECT school_id, start_date FROM subscriptions")
+    }
+    check(
+        "roster start_date equals subscriptions.start_date",
+        all(row["start_date"] == want_start.get(row["school_id"]) for row in roster["schools"]),
+        [(row["school_id"], row["start_date"], want_start.get(row["school_id"])) for row in roster["schools"]],
+    )
+    check(
+        "both subscribed rows carry a real date",
+        all(rrows[sid]["start_date"] for sid in (1, 3)),
+        [(sid, rrows[sid]["start_date"]) for sid in (1, 3)],
+    )
+    check(
+        "plan and status travel with the row",
+        rrows[1]["plan_name"] == "Basic"
+        and rrows[1]["subscription_status"] == "cancelled"
+        and rrows[3]["plan_name"] == "Standard"
+        and rrows[3]["subscription_status"] == "active",
+        (
+            rrows[1]["plan_name"],
+            rrows[1]["subscription_status"],
+            rrows[3]["plan_name"],
+            rrows[3]["subscription_status"],
+        ),
+    )
+
+    # Filters, and the metacharacter that must not widen a search.
+    r = client.get(f"{BASE}/platform/schools?status=cancelled", headers=superadmin)
+    check(
+        "status=cancelled narrows to school 1",
+        r.status_code == 200 and [row["school_id"] for row in r.json()["schools"]] == [1],
+        r.text[:200],
+    )
+    r = client.get(f"{BASE}/platform/schools?status=subscribed", headers=superadmin)
+    check("status=subscribed returns both", r.status_code == 200 and len(r.json()["schools"]) == 2, r.text[:200])
+    r = client.get(f"{BASE}/platform/schools?q=bfhs", headers=superadmin)
+    check(
+        "search narrows to school 3",
+        r.status_code == 200 and [row["school_id"] for row in r.json()["schools"]] == [3],
+        r.text[:200],
+    )
+    r = client.get(f"{BASE}/platform/schools?q=%25", headers=superadmin)
+    check("a literal % matches no school", r.status_code == 200 and r.json()["schools"] == [], r.text[:200])
+    r = client.get(f"{BASE}/platform/schools?status=nonsense", headers=superadmin)
+    check("roster bad status 400", r.status_code == 400, r.text[:160])
 
 
 superadmin: dict = {}

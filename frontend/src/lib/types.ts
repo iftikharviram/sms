@@ -3487,6 +3487,36 @@ export interface Subscription {
   updated_at: string
 }
 
+/** One school on the platform roster (`GET /platform/schools`). */
+export interface SubscribedSchool {
+  school_id: number
+  name: string
+  code: string
+  /** Tenant switch: a suspended school stays on the roster, just dark. */
+  is_active: boolean
+  plan_name: string | null
+  subscription_status: "trial" | "active" | "past_due" | "cancelled" | null
+  subscription_status_label: string | null
+  /** Date of subscription - null when the school was never signed up. */
+  start_date: string | null
+  end_date: string | null
+  monthly_fee: number | null
+  /** `enrollment_status === "active"`: withdrawn/transferred do not count. */
+  active_students: number
+  total_students: number
+}
+
+/** The roster plus the totals its summary cards read. */
+export interface SubscribedSchoolsResponse {
+  schools: SubscribedSchool[]
+  /** Schools matching the search, before the status filter. */
+  total_schools: number
+  /** Of the rows returned, how many actually hold a subscription. */
+  subscribed: number
+  active_students: number
+  mrr: number
+}
+
 /** One school's bill for one month. `effective_status` adds computed `overdue`. */
 export interface PlatformInvoice {
   id: number

@@ -56,6 +56,8 @@ from app.schemas.platform import (
     PlanUpdate,
     PlatformDashboardResponse,
     PlatformUserUpdate,
+    SubscribedSchoolRow,
+    SubscribedSchoolsResponse,
     SubscriptionCreate,
     SubscriptionResponse,
     SubscriptionUpdate,
@@ -222,6 +224,19 @@ def _month_end(day: date) -> date:
     return date(day.year, day.month + 1, 1) - timedelta(days=1)
 
 
+def _like_pattern(text_query: str) -> str:
+    """Wrap a user's search text in `%...%` with LIKE metacharacters escaped.
+
+    SQLAlchemy 2.0 offers only `escape=`, so the pattern has to be escaped
+    by hand: without this a search for ``100%`` matches every value starting
+    with ``100`` and ``_`` matches any character at all - the LIKE-injection
+    footgun the security audit flagged on the three older search boxes.
+    Backslash first, so an escaped metacharacter is not itself re-escaped.
+    """
+    escaped = text_query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
+
+
 # ------------------------------ dashboard --------------------------------- #
 
 
@@ -310,6 +325,104 @@ def platform_dashboard(
         "plans_active": db.query(func.count(SubscriptionPlan.id)).filter(SubscriptionPlan.is_active.is_(True)).scalar(),
         "schools": school_rows,
     }
+
+
+# --------------------------- subscribed schools --------------------------- #
+
+
+@router.get("/schools", response_model=SubscribedSchoolsResponse)
+def list_subscribed_schools(
+    # Named `sub_status` (not `status`) because this module imports fastapi's
+    # `status` for its code constants - same reason `list_subscriptions` does.
+    sub_status: str | None = Query(
+        default=None,
+        alias="status",
+        description="subscribed, or a subscription status (trial/active/past_due/cancelled)",
+    ),
+    q: str | None = Query(default=None, description="match against school name or code"),
+    db: Session = Depends(get_db),
+    _: User = Depends(platform_admin),
+):
+    """Every school with its active students and its date of subscription.
+
+    Built from `schools` rather than `subscriptions`, so a tenant that has
+    never been signed up to a plan still appears - with a null `start_date`.
+    Hiding those would make the roster read as "everything is billed" when
+    the opposite is the thing worth noticing. Four bulk queries, never one
+    per school.
+    """
+    if sub_status and sub_status != "subscribed" and sub_status not in SUBSCRIPTION_STATUSES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"status must be 'subscribed' or one of {', '.join(SUBSCRIPTION_STATUSES)}",
+        )
+
+    query = db.query(School)
+    if q and q.strip():
+        needle = _like_pattern(q.strip())
+        query = query.filter(School.name.ilike(needle, escape="\\") | School.code.ilike(needle, escape="\\"))
+    schools = query.order_by(School.name).all()
+    if not schools:
+        return SubscribedSchoolsResponse(schools=[], total_schools=0, subscribed=0, active_students=0, mrr=0.0)
+
+    school_ids = [s.id for s in schools]
+    subs = {
+        s.school_id: s
+        for s in db.query(Subscription)
+        .options(joinedload(Subscription.plan))
+        .filter(Subscription.school_id.in_(school_ids))
+        .all()
+    }
+    active_counts = dict(
+        db.query(Student.school_id, func.count(Student.id))
+        .filter(Student.school_id.in_(school_ids), Student.enrollment_status == "active")
+        .group_by(Student.school_id)
+        .all()
+    )
+    total_counts = dict(
+        db.query(Student.school_id, func.count(Student.id))
+        .filter(Student.school_id.in_(school_ids))
+        .group_by(Student.school_id)
+        .all()
+    )
+
+    rows: list[SubscribedSchoolRow] = []
+    for school in schools:
+        sub = subs.get(school.id)
+        rows.append(
+            SubscribedSchoolRow(
+                school_id=school.id,
+                name=school.name,
+                code=school.code,
+                is_active=school.is_active,
+                plan_name=sub.plan_name if sub else None,
+                subscription_status=sub.status if sub else None,
+                subscription_status_label=sub.status_label if sub else None,
+                start_date=sub.start_date if sub else None,
+                end_date=sub.end_date if sub else None,
+                monthly_fee=sub.monthly_fee if sub else None,
+                active_students=int(active_counts.get(school.id, 0)),
+                total_students=int(total_counts.get(school.id, 0)),
+            )
+        )
+
+    # Filtered after the rows exist, so every summary number below describes
+    # exactly what is on screen rather than the unfiltered platform.
+    if sub_status == "subscribed":
+        rows = [r for r in rows if r.subscription_status is not None]
+    elif sub_status:
+        rows = [r for r in rows if r.subscription_status == sub_status]
+
+    return SubscribedSchoolsResponse(
+        schools=rows,
+        total_schools=len(schools),
+        subscribed=sum(1 for r in rows if r.subscription_status is not None),
+        active_students=sum(r.active_students for r in rows),
+        mrr=round(
+            sum(r.monthly_fee or 0.0 for r in rows if r.subscription_status in ("trial", "active", "past_due")),
+            2,
+        ),
+    )
 
 
 # -------------------------------- plans ----------------------------------- #

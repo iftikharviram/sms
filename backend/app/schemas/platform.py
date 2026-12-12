@@ -233,3 +233,48 @@ class PlatformDashboardResponse(BaseModel):
     platform_users: int
     plans_active: int
     schools: list[SchoolStatRow]
+
+
+# ------------------------------------------------- subscribed schools --
+
+
+class SubscribedSchoolRow(BaseModel):
+    """One school on the platform roster.
+
+    `start_date` is the date of subscription. It is null for a tenant that
+    has no subscription row yet, and such a school is still listed: a school
+    nobody has signed up to a plan is exactly what an operator needs to see,
+    not hide behind a filter.
+    """
+
+    school_id: int
+    name: str
+    code: str
+    # Tenant switch - a suspended school is still on the roster, just dark.
+    is_active: bool
+    plan_name: str | None = None
+    subscription_status: str | None = None
+    subscription_status_label: str | None = None
+    start_date: date | None = None
+    end_date: date | None = None
+    monthly_fee: float | None = None
+    # `active` = enrollment_status, the same definition every student list
+    # in the product uses; withdrawn/transferred/inactive do not count.
+    active_students: int = 0
+    total_students: int = 0
+
+
+class SubscribedSchoolsResponse(BaseModel):
+    """The roster plus the totals the summary cards read.
+
+    `total_schools` counts the schools that matched the name/code search,
+    *before* the status filter; `schools` is what survived that filter, and
+    `subscribed` / `active_students` / `mrr` describe **those** rows so the
+    cards always agree with the table underneath them.
+    """
+
+    schools: list[SubscribedSchoolRow]
+    total_schools: int
+    subscribed: int
+    active_students: int
+    mrr: float

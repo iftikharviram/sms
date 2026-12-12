@@ -372,6 +372,7 @@ const librarianNavItems: NavItem[] = [
 const platformNavItems: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/schools", label: "Tenants (Schools)", icon: Building2 },
+  { href: "/platform/schools", label: "Subscribed Schools", icon: GraduationCap },
   { href: "/platform/subscriptions", label: "Plans & Subscriptions", icon: BadgeCheck },
   { href: "/platform/billing", label: "Billing (Invoices)", icon: Receipt },
   { href: "/platform/payments", label: "Payments", icon: Banknote },

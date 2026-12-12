@@ -1479,6 +1479,16 @@ export const receptionApi = {
 export const platformApi = {
   dashboard: () => api.get("/platform/dashboard"),
 
+  /**
+   * The operator's roster: every school with its active-student headcount
+   * and its date of subscription. Built from `schools`, so a tenant with no
+   * subscription yet is still listed with a null `start_date`. `status:
+   * "subscribed"` narrows to schools that actually hold a subscription;
+   * any other value is a real subscription status.
+   */
+  subscribedSchools: (params?: { status?: string; q?: string }) =>
+    api.get("/platform/schools", { params }),
+
   plans: {
     list: () => api.get("/platform/plans"),
     create: (data: unknown) => api.post("/platform/plans", data),

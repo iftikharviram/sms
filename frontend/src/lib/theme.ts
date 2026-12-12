@@ -121,6 +121,7 @@ export const TINT_BY_HREF: Record<string, Hue> = {
   // platform
   "/platform/billing": "indigo",
   "/platform/payments": "green",
+  "/platform/schools": "emerald",
   "/platform/subscriptions": "sky",
   "/platform/support": "rose",
   "/platform/users": "violet",
