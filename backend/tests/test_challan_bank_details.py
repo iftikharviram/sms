@@ -4,7 +4,8 @@ A parent who would rather transfer than walk into a bank needs the school's
 account number on the voucher itself. This pins both halves of that:
 
  * the details ARE printed - on all three copies, so each detached piece
-   still says where the money goes - while the sheet stays one A4 page;
+   still says where the money goes - while the sheet stays one A4 page,
+   even when a copy is nearly full (see the dense-voucher test at the end);
  * a school with no usable bank account gets NOTHING printed there rather
    than an empty label.
 
@@ -35,6 +36,7 @@ from app.core.database import SessionLocal
 from app.main import app
 from app.models.academic_year import AcademicYear
 from app.models.fee_challan import FeeChallan, FeeChallanInvoice
+from app.models.fee_invoice import FeeInvoice
 from app.models.financial import FinancialAccount
 from app.models.student import Student
 from app.services.ledger import bank_payment_details
@@ -42,6 +44,9 @@ from app.services.ledger import bank_payment_details
 BASE = "/api/v1"
 TEST_CHALLAN_NO = "CHL-TEST-BANK-0001"
 TEST_PSID = "000000000000099"
+# A second voucher, linked to five items, for the density test at the end.
+DENSE_CHALLAN_NO = "CHL-TEST-BANK-DENSE"
+DENSE_PSID = "000000000000098"
 
 client = TestClient(app)
 
@@ -218,6 +223,58 @@ def challan_id() -> int:
     db.close()
 
 
+@pytest.fixture()
+def dense_challan_id() -> int:
+    """A voucher linked to several items, so a copy is nearly full.
+
+    The page-count guarantee is only interesting at the limit: three copies of
+    a sparse sheet have room to spare, while three copies of a five-item sheet
+    plus the deposit line is what actually overflowed onto a second page in
+    production. Invoices are only *linked* here - never modified - and the
+    links are removed again with the voucher.
+    """
+    db = SessionLocal()
+    stale = db.query(FeeChallan).filter(FeeChallan.challan_number == DENSE_CHALLAN_NO).all()
+    for row in stale:
+        db.query(FeeChallanInvoice).filter(FeeChallanInvoice.challan_id == row.id).delete(synchronize_session=False)
+        db.delete(row)
+    db.commit()
+
+    student = db.query(Student).filter(Student.school_id == 1, Student.enrollment_status == "active").first()
+    year = db.query(AcademicYear).order_by(AcademicYear.id).first()
+    assert student is not None and year is not None, "school 1 has nothing to bill"
+    items = db.query(FeeInvoice).filter(FeeInvoice.student_id == student.id).order_by(FeeInvoice.id).limit(5).all()
+    assert len(items) >= 4, "need a student with several items to make a copy dense"
+
+    row = FeeChallan(
+        school_id=1,
+        student_id=student.id,
+        academic_year_id=year.id,
+        period="2099-07",
+        psid=DENSE_PSID,
+        challan_number=DENSE_CHALLAN_NO,
+        amount=sum(max(i.amount - (i.paid_amount or 0.0), 0.0) for i in items),
+        paid_amount=0.0,
+        due_date=date(2099, 7, 10),
+        status="pending",
+    )
+    db.add(row)
+    db.flush()
+    for item in items:
+        db.add(FeeChallanInvoice(challan_id=row.id, invoice_id=item.id))
+    db.commit()
+    created = row.id
+    db.close()
+
+    yield created
+
+    db = SessionLocal()
+    db.query(FeeChallanInvoice).filter(FeeChallanInvoice.challan_id == created).delete(synchronize_session=False)
+    db.query(FeeChallan).filter(FeeChallan.id == created).delete(synchronize_session=False)
+    db.commit()
+    db.close()
+
+
 def _download(admin: dict, challan: int) -> tuple[str, int]:
     response = client.get(f"{BASE}/fee-challans/{challan}/pdf", headers=admin)
     assert response.status_code == 200, response.text[:300]
@@ -320,3 +377,27 @@ def test_selection_helper_edges(banks: BankRows):
         assert picked == {"bank_name": "", "account_number": "000111222333444"}, picked
     finally:
         db.close()
+
+
+# --------------------------------------------------------------------------- #
+# 4. a nearly-full sheet still fits one page
+# --------------------------------------------------------------------------- #
+def test_dense_voucher_with_bank_line_stays_one_page(admin: dict, banks: BankRows, dense_challan_id: int):
+    """The case that broke in production, and why the spacing is what it is.
+
+    Three copies of a five-item sheet plus the deposit line pushed the
+    trailing "Computer generated" line onto a second page - only the copies
+    stayed on page 1, so nothing looked wrong unless you counted pages. The
+    arithmetic is tight by nature: the line costs ~14pt per copy and a full
+    sheet had ~41pt of slack, so the height has to come out of each copy's
+    own spacing rather than be added on top of it.
+    """
+    banks.create(bank_name="Habib Bank Limited", account_number="1234567890123456", is_default=True)
+
+    text, pages = _download(admin, dense_challan_id)
+
+    assert pages == 1, f"a full sheet with the bank line grew to {pages} A4 pages"
+    assert text.count("1234567890123456") == 3, "not printed on all three copies"
+    assert "Computer generated challan" in text, "the footer fell off the sheet"
+    assert DENSE_PSID in text, "the PSID must still print"
+    assert "+2 more item(s)" in text or "+1 more item(s)" in text, "the item list did not render densely"

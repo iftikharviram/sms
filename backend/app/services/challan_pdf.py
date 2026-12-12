@@ -17,6 +17,14 @@ When the school has configured a bank account, each copy also prints a
 by direct transfer as well as by PSID. A school with no bank account - or one
 whose account was never given a number - gets no such line at all rather than
 an empty label.
+
+The sheet is height-critical: three copies plus the two cut lines have to fit
+inside a single A4 frame, and a nearly-full copy (several item rows, a
+father's name, a long address) leaves only a few dozen points of slack. The
+deposit line is therefore paid for out of each copy's own spacing rather than
+added on top of it - a sheet that spills only its trailing "Computer
+generated" line onto a second page still looks correct, so the page count is
+what the tests assert instead.
 """
 
 from __future__ import annotations
@@ -128,7 +136,7 @@ def _copy(school, student, challan, invoices, class_name, session_name, label: s
     label_row.setStyle(TableStyle([
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
     ]))
     elements.append(label_row)
 
@@ -142,7 +150,7 @@ def _copy(school, student, challan, invoices, class_name, session_name, label: s
         colWidths=[17 * mm, 40 * mm, 13 * mm, 20 * mm, 10 * mm, 26 * mm, 13 * mm, USABLE_W - 139 * mm],
     )
     meta.setStyle(TableStyle([
-        ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
+        ("TOPPADDING", (0, 0), (-1, -1), 0.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5),
         ("LEFTPADDING", (0, 0), (-1, -1), 0),
     ]))
     elements.append(meta)
@@ -172,10 +180,12 @@ def _copy(school, student, challan, invoices, class_name, session_name, label: s
             ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#666666")),
             ("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#F4F4F4")),
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+            ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
             ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3),
         ]))
-        elements.append(Spacer(1, 1.5))
+        # No gap above: the box sits flush under the PSID box, which keeps the
+        # deposit details tight against the number they belong to and saves
+        # the height a spacer would cost on all three copies.
         elements.append(bank_box)
 
     elements.append(Spacer(1, 2))
@@ -218,7 +228,7 @@ def _copy(school, student, challan, invoices, class_name, session_name, label: s
         ("ALIGN", (3, 1), (-1, -1), "RIGHT"),
         ("FONT", (0, 0), (-1, 0), "Helvetica-Bold", 7.5),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 1.4), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.4),
+        ("TOPPADDING", (0, 0), (-1, -1), 0.9), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.9),
     ]))
     elements.append(items)
 
@@ -268,16 +278,20 @@ def build_fee_challan(
     # detached pieces carry the school information.
     for idx, label in enumerate(COPY_LABELS):
         if idx:
-            elements.append(Spacer(1, 2))
+            # Tight cut line: the sheet is height-critical, so the separator
+            # costs 1pt of breathing room on each side rather than 2.
+            elements.append(Spacer(1, 1))
             elements.append(
                 HRFlowable(width="100%", thickness=0.8, color=colors.HexColor("#888888"),
                            dash=(3, 3), spaceBefore=0, spaceAfter=0)
             )
             elements.append(Paragraph("✂  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -", st["cut"]))
-            elements.append(Spacer(1, 2))
+            elements.append(Spacer(1, 1))
         elements.extend(_copy(school, student, challan, invoices, class_name, session_name, label, bank))
 
-    elements.append(Spacer(1, 3))
+    # Tight against the last copy: the sheet is height-critical once every
+    # copy carries the deposit line.
+    elements.append(Spacer(1, 1))
     elements.append(
         Paragraph(
             f"Computer generated challan · PSID {challan.psid} · "
