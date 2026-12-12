@@ -1,14 +1,17 @@
 import type { NextConfig } from "next";
 
-// The page and the API are different origins (3001 -> 8001), so the CSP has to
-// name the API explicitly or every fetch and every student photo dies. Built
-// from the same env var the app itself reads, so policy and reality cannot
-// drift apart.
+// The page and the API are different origins (3000 -> 8000), so the CSP has
+// to name the API explicitly or every fetch and every student photo dies.
+// The default MUST match api.ts's own `|| "http://localhost:8000/api/v1"`
+// fallback: with no env var set (plain `npm run dev`/`npm run build`) the app
+// calls :8000, and naming :8001 here would block every request at runtime -
+// a mismatch no build-time check can catch, because the login page fetches
+// nothing.
 const apiOrigin = (() => {
   try {
-    return new URL(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8001/api/v1").origin;
+    return new URL(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1").origin;
   } catch {
-    return "http://localhost:8001";
+    return "http://localhost:8000";
   }
 })();
 
