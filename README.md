@@ -1783,11 +1783,11 @@ Rules enforced server-side (`test_librarian_portal.py`, **209 checks**):
 ### Platform Super Admin Portal
 
 The **`superadmin` login** (`superadmin` / `SuperAdmin@123`) — the account with
-**no school attached** — gets the 8-item `platformNavItems` workspace and its
+**no school attached** — gets the 10-item `platformNavItems` workspace and its
 own platform dashboard: the whole SaaS business (tenants, MRR, overdue money,
 open tickets) instead of any one school's academic numbers. This layer sits
 *above* RBAC: it adds **no permission codenames and no roles**, so the
-baselines stay **permissions 290 / roles 11**, and every `/platform/*` endpoint
+baselines stay **permissions 298 / roles 11**, and every `/platform/*` endpoint
 is gated structurally by `platform_admin` (`is_superuser AND school_id IS
 NULL`). A school-scoped superuser — `admin`, who *is* a superuser — gets **403**
 `Only the platform superadmin can manage the platform` on all of them.
@@ -1804,19 +1804,28 @@ settled by a payment or waived, and a subscription with invoices must be
 |---|---|
 | Dashboard | `GET /platform/dashboard` — KPI cards (tenants, active, MRR, overdue, unpaid, paid this month, open tickets, platform users), the money-owed card, the per-school stats table and the six quick actions |
 | Tenants (Schools) | `/schools` — the existing school cards + admin controls, now with a **Suspend / Activate** button per school: suspension flips `schools.is_active`, which refuses login **and** kills that school's already-issued tokens on their next request (`Your school is suspended — contact the platform`) |
+| Subscribed Schools | `/platform/schools` — `GET /platform/schools`: every school with its **active-student headcount** (`enrollment_status = 'active'`, the definition the student lists use) and its **date of subscription**, plus plan/status/fee and summary totals. Built from `schools` rather than `subscriptions`, so a tenant nobody has signed up still appears with a null date instead of vanishing. `?status=` takes `subscribed` or a real status, `?q=` matches name/code with LIKE metacharacters escaped by hand, so a search for `100%` cannot widen into a wildcard match |
 | Plans & Subscriptions | `/platform/subscriptions` — `GET/POST/PATCH/DELETE /platform/plans` (duplicate code 400, in-use 409) and `GET/POST/PATCH/DELETE /platform/subscriptions` (one per school **409**, fee defaults to the plan's price, moving plans re-prices, cancel stamps `end_date`, invoiced delete 409 `Cancel it instead`) |
 | Billing (Invoices) | `/platform/billing` — `POST /platform/invoices/generate` for any month (idempotent: re-running reports `created 0, skipped N`), `GET /platform/invoices` (filters: status/school/month, `overdue` **computed from the due date** on read), `PATCH /platform/invoices/{id}` (waive/reinstate; `overdue` can never be PATCHed) |
 | Payments | `/platform/payments` — `GET/POST /platform/payments` (one accepted payment settles its invoice; overpay 400, waived/already-paid 409, bad method 400); no delete, the ledger only grows |
 | Platform Users | `/platform/users` — the **school-less** accounts only (`POST/PATCH/DELETE /platform/users/{id}`, `POST …/password`): duplicate username/email 400, the last platform superadmin cannot be demoted, deactivated or deleted (`Cannot demote: last platform superadmin` / `Cannot deactivate: last platform superadmin` / `Cannot delete yourself`) |
+| Portals | `/portals` — the portal directory: which login gets which workspace, with each portal's roles, permission count and user counts |
 | Support Tickets | `/platform/support` — `GET/POST/PATCH/DELETE /platform/tickets` (status/priority/school filters, invalid values 400; resolving stamps `resolved_at`, reopening clears it; tickets — unlike money — may be deleted) |
 | My Profile | Profile / change password |
 
-Rules enforced server-side (`test_superadmin_portal.py`, **165 checks**):
+Rules enforced server-side (`test_superadmin_portal.py`, **184 checks**):
 
 - **The gate is structural**: a school-scoped superuser, a receptionist, a
   student and school 3's admin are each refused with the exact platform string
-  on **all 11 probed routes** (the probes use unknown ids and the suite's own
+  on **all 12 probed routes** (the probes use unknown ids and the suite's own
   markers, so even a broken gate would leave no residue).
+- **The roster tells the truth**: `GET /platform/schools` is compared
+  field-by-field against SQL — `active_students` equals
+  `count(*) … WHERE enrollment_status = 'active'` per school and `start_date`
+  equals `subscriptions.start_date` — at seed state (both schools listed, no
+  subscription dates, 25 active students) *and* while the suite's own
+  subscriptions are live, so a school with no plan shows `null` rather than
+  disappearing.
 - **The price list behaves**: 3 seeded plans (`BASIC`/`STANDARD`/`ENTERPRISE`),
   code uppercased on create, duplicate code **400** `Plan code already exists`,
   an in-use plan refuses delete **409**, an unused one deletes and re-seeds.
