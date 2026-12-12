@@ -25,7 +25,13 @@ const contentSecurityPolicy = [
   // script-src cannot drop 'unsafe-inline' without moving to per-request
   // nonces. It still stops the payload an injected tag usually carries: an
   // external <script src=...>, a rewritten <base>, a form posting off-site.
-  "script-src 'self' 'unsafe-inline'",
+  //
+  // 'unsafe-eval' is development-only: React calls eval to reconstruct
+  // server-side error stacks in the browser (Next.js CSP guide), and without
+  // it every `next dev` page reports "eval() is not supported in this
+  // environment". Neither React nor Next.js uses eval in production, so the
+  // deployed header stays exactly as strict as before.
+  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
   // Inline styles are how Tailwind's classes reach the page.
   "style-src 'self' 'unsafe-inline'",
   // blob: covers the upload previews and the generated downloads.
