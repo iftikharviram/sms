@@ -11,7 +11,7 @@ import Select from "@/components/ui/select"
 import { Spinner } from "@/components/ui/spinner"
 import { formatCurrency, formatDate, apiErrorMessage } from "@/lib/utils"
 import type { CashBook, FinancialAccount, FinancialBalances, FinancialTransfer } from "@/lib/types"
-import { ArrowLeftRight, Landmark, Plus } from "lucide-react"
+import { ArrowLeftRight, Landmark, Pencil, Plus } from "lucide-react"
 import { toast } from "sonner"
 import { PermissionGate } from "@/components/permission-gate"
 
@@ -53,6 +53,10 @@ function BankPageInner() {
     reference: "",
     notes: "",
   })
+  // The bank account number a parent deposits into - edited here, printed on
+  // the fee challan. Null = no modal open.
+  const [editingBank, setEditingBank] = useState<FinancialAccount | null>(null)
+  const [bankForm, setBankForm] = useState({ bank_name: "", account_number: "" })
   const custom = period === "custom"
 
   const { data: balances, isLoading: loadingBalances } = useQuery({
@@ -92,6 +96,22 @@ function BankPageInner() {
     },
     onError: (e) => toast.error(apiErrorMessage(e, "Transfer failed")),
   })
+
+  const saveBankDetails = useMutation({
+    mutationFn: ({ id, data }: { id: number; data: { bank_name: string | null; account_number: string | null } }) =>
+      financialApi.accounts.update(id, data),
+    onSuccess: () => {
+      invalidate()
+      setEditingBank(null)
+      toast.success("Bank details saved - they now print on the fee challan")
+    },
+    onError: (e) => toast.error(apiErrorMessage(e, "Saving bank details failed")),
+  })
+
+  const openBankEdit = (account: FinancialAccount) => {
+    setBankForm({ bank_name: account.bank_name ?? "", account_number: account.account_number ?? "" })
+    setEditingBank(account)
+  }
 
   const accounts: FinancialAccount[] = balances?.accounts || []
   const bankAccounts = accounts.filter((a) => a.account_type === "bank")
@@ -154,9 +174,21 @@ function BankPageInner() {
                       {account.account_number ? ` · ${account.account_number}` : ""}
                     </p>
                   </div>
-                  <span className={`text-sm font-semibold ${account.account_type === "bank" ? "text-blue-700" : "text-gray-900"}`}>
-                    {formatCurrency(account.balance)}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    {account.account_type === "bank" && can("manage_finance") && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => openBankEdit(account)}
+                        title="Bank details printed on the fee challan"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </Button>
+                    )}
+                    <span className={`text-sm font-semibold ${account.account_type === "bank" ? "text-blue-700" : "text-gray-900"}`}>
+                      {formatCurrency(account.balance)}
+                    </span>
+                  </div>
                 </div>
               ))
             ) : (
@@ -290,6 +322,24 @@ function BankPageInner() {
         }}
         pending={createTransfer.isPending}
       />
+
+      <ModalBankDetails
+        account={editingBank}
+        form={bankForm}
+        setForm={setBankForm}
+        onClose={() => setEditingBank(null)}
+        onSubmit={() => {
+          if (!editingBank) return
+          saveBankDetails.mutate({
+            id: editingBank.id,
+            data: {
+              bank_name: bankForm.bank_name.trim() || null,
+              account_number: bankForm.account_number.trim() || null,
+            },
+          })
+        }}
+        pending={saveBankDetails.isPending}
+      />
     </div>
   )
 }
@@ -363,6 +413,67 @@ function ModalTransfer({
           <div className="flex justify-end gap-3 pt-2">
             <Button variant="secondary" type="button" onClick={onClose}>Cancel</Button>
             <Button type="submit" loading={pending}>Record Transfer</Button>
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Set the account number the school's fee is paid into. It prints on all
+ * three copies of the fee challan as "Deposit in", so leaving it empty is a
+ * real choice: the challan then carries no bank line at all, only the PSID.
+ */
+function ModalBankDetails({
+  account,
+  form,
+  setForm,
+  onClose,
+  onSubmit,
+  pending,
+}: {
+  account: FinancialAccount | null
+  form: { bank_name: string; account_number: string }
+  setForm: React.Dispatch<React.SetStateAction<typeof form>>
+  onClose: () => void
+  onSubmit: () => void
+  pending: boolean
+}) {
+  if (!account) return null
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+        <h2 className="text-lg font-semibold mb-1">Bank details &mdash; {account.name}</h2>
+        <p className="text-sm text-gray-500 mb-4">
+          Printed on all three copies of the fee challan as <strong>Deposit in</strong>.
+          Leave the account number empty and the challan prints no bank line at all.
+        </p>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            onSubmit()
+          }}
+          className="space-y-4"
+        >
+          <Input
+            label="Bank name"
+            value={form.bank_name}
+            onChange={(e) => setForm((p) => ({ ...p, bank_name: e.target.value }))}
+            placeholder="e.g. Habib Bank Limited"
+            autoComplete="off"
+          />
+          <Input
+            label="Account number"
+            value={form.account_number}
+            onChange={(e) => setForm((p) => ({ ...p, account_number: e.target.value }))}
+            placeholder="e.g. 1234567890123456"
+            autoComplete="off"
+            spellCheck={false}
+          />
+          <div className="flex justify-end gap-3 pt-2">
+            <Button variant="secondary" type="button" onClick={onClose}>Cancel</Button>
+            <Button type="submit" loading={pending}>Save</Button>
           </div>
         </form>
       </div>

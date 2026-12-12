@@ -11,6 +11,12 @@ Every copy carries the same 15-digit PSID, so the voucher can be read (and
 paid) from any of the three pieces after the sheet is cut apart. Each copy
 prints its own school header (name + address / phone / email), so the school
 information stays with every detached piece - bank, student and office.
+
+When the school has configured a bank account, each copy also prints a
+"Deposit in" line with the bank name and account number, so a parent can pay
+by direct transfer as well as by PSID. A school with no bank account - or one
+whose account was never given a number - gets no such line at all rather than
+an empty label.
 """
 
 from __future__ import annotations
@@ -46,6 +52,17 @@ def _money(amount: float) -> str:
     return f"Rs. {amount:,.2f}"
 
 
+def _bank_line(bank: dict) -> str:
+    """`HBL · A/C No. 1234567890` - the bank name is skipped when unset.
+
+    The account number is the part a teller actually needs, so it is always
+    present; the bank name only appears when the school filled it in.
+    """
+    number = f"A/C No. {bank.get('account_number', '').strip()}"
+    name = (bank.get("bank_name") or "").strip()
+    return f"{name} · {number}" if name else number
+
+
 def _styles() -> dict:
     return {
         "school": ParagraphStyle("c_school", fontName="Helvetica-Bold", fontSize=14, alignment=TA_CENTER, leading=16),
@@ -59,6 +76,9 @@ def _styles() -> dict:
                                      textColor=colors.HexColor("#8b0000"), leading=11),
         "psid_label": ParagraphStyle("c_psid_label", fontName="Helvetica-Bold", fontSize=7.5, alignment=TA_CENTER, leading=9),
         "psid": ParagraphStyle("c_psid", fontName="Courier-Bold", fontSize=15, alignment=TA_CENTER, leading=17),
+        "bank_label": ParagraphStyle("c_bank_label", fontName="Helvetica-Bold", fontSize=7.5, alignment=TA_RIGHT,
+                                     textColor=colors.HexColor("#333333"), leading=9),
+        "bank_value": ParagraphStyle("c_bank_value", fontName="Helvetica-Bold", fontSize=8, leading=9.5),
         "meta": ParagraphStyle("c_meta", fontName="Helvetica", fontSize=8, leading=10),
         "meta_bold": ParagraphStyle("c_meta_bold", fontName="Helvetica-Bold", fontSize=8, leading=10),
         "cell": ParagraphStyle("c_cell", fontName="Helvetica", fontSize=7.5, leading=9),
@@ -89,7 +109,7 @@ def _head(invoice) -> str:
     return "Fee"
 
 
-def _copy(school, student, challan, invoices, class_name, session_name, label: str) -> list:
+def _copy(school, student, challan, invoices, class_name, session_name, label: str, bank: dict | None = None) -> list:
     st = _styles()
     elements: list = []
 
@@ -139,6 +159,25 @@ def _copy(school, student, challan, invoices, class_name, session_name, label: s
         ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
     ]))
     elements.append(psid_box)
+
+    # Bank account for direct deposits - only when the school actually has
+    # one. Printed inside each copy, like the header, so the detached piece
+    # still tells a parent where the money goes.
+    if bank:
+        bank_box = Table(
+            [[Paragraph("Deposit in", st["bank_label"]), Paragraph(_bank_line(bank), st["bank_value"])]],
+            colWidths=[26 * mm, USABLE_W - 26 * mm],
+        )
+        bank_box.setStyle(TableStyle([
+            ("BOX", (0, 0), (-1, -1), 0.6, colors.HexColor("#666666")),
+            ("BACKGROUND", (0, 0), (0, 0), colors.HexColor("#F4F4F4")),
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+            ("LEFTPADDING", (0, 0), (-1, -1), 3), ("RIGHTPADDING", (0, 0), (-1, -1), 3),
+        ]))
+        elements.append(Spacer(1, 1.5))
+        elements.append(bank_box)
+
     elements.append(Spacer(1, 2))
 
     student_rows = [
@@ -214,8 +253,14 @@ def build_fee_challan(
     invoices,
     class_name: str | None = None,
     session_name: str | None = None,
+    bank: dict | None = None,
 ) -> bytes:
-    """Render one A4 sheet containing all three copies of the challan."""
+    """Render one A4 sheet containing all three copies of the challan.
+
+    `bank` is the school's deposit details (`ledger.bank_payment_details`) or
+    None; None simply omits the line, so a school with no configured account
+    prints nothing there.
+    """
     st = _styles()
     elements: list = []
 
@@ -230,7 +275,7 @@ def build_fee_challan(
             )
             elements.append(Paragraph("✂  - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -", st["cut"]))
             elements.append(Spacer(1, 2))
-        elements.extend(_copy(school, student, challan, invoices, class_name, session_name, label))
+        elements.extend(_copy(school, student, challan, invoices, class_name, session_name, label, bank))
 
     elements.append(Spacer(1, 3))
     elements.append(

@@ -49,6 +49,7 @@ from app.schemas.fee_challan import (
 from app.services.challan_pdf import build_fee_challan
 from app.services.fee_billing import record_manual_run
 from app.services.gateway import GatewayError, get_gateway, get_mock_gateway
+from app.services.ledger import bank_payment_details
 from app.services.psid import validate_psid
 
 router = APIRouter(prefix="/fee-challans", tags=["Fee Challans"])
@@ -207,6 +208,7 @@ def download_challan_pdf(
         linked_invoices(db, challan),
         class_name=student.school_class.name if student.school_class else None,
         session_name=academic_year.name if academic_year else None,
+        bank=bank_payment_details(db, current_user.school_id),
     )
     filename = f"challan-{challan.challan_number}-{challan.psid}.pdf"
     return Response(

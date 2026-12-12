@@ -42,6 +42,42 @@ def is_approver(user) -> bool:
     return bool(role and role.name in ("Admin", "Principal"))
 
 
+def bank_payment_details(db: Session, school_id: int | None) -> dict[str, str] | None:
+    """The account a parent should deposit fee into, or None.
+
+    Printed on the fee challan alongside the PSID so a parent can also pay by
+    direct deposit / transfer into the school's own account. Selection mirrors
+    `ensure_accounts` - the default bank account first, then any other - but
+    this is deliberately **read-only**: downloading a challan must never
+    create a row the way `ensure_accounts` does.
+
+    Returns None when the school has no active bank account, or when every
+    one it has was left without a number. An empty label would read as
+    "details exist but are hidden"; printing nothing says plainly that this
+    school collects by PSID only.
+    """
+    if not school_id:
+        return None
+    accounts = (
+        db.query(FinancialAccount)
+        .filter(FinancialAccount.school_id == school_id, FinancialAccount.is_active.is_(True))
+        .order_by(FinancialAccount.id)
+        .all()
+    )
+    # Only accounts that actually carry a number are candidates. The default
+    # row is the one `ensure_accounts` auto-creates on first use and leaves
+    # blank, so taking it first would mask a real account the school filled
+    # in later on a non-default row - the number would never reach the sheet.
+    numbered = [a for a in accounts if a.account_type == "bank" and (a.account_number or "").strip()]
+    if not numbered:
+        return None
+    bank = next((a for a in numbered if a.is_default), None) or numbered[0]
+    return {
+        "bank_name": (bank.bank_name or "").strip(),
+        "account_number": bank.account_number.strip(),
+    }
+
+
 def ensure_accounts(db: Session, school_id: int) -> tuple[FinancialAccount, FinancialAccount]:
     """Return (cash, bank), creating the school's default accounts on first use."""
     accounts = (

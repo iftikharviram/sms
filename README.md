@@ -637,6 +637,10 @@ granted to the **Admin** role by default; teachers get a 403.
 - **Automatic monthly billing** — invoices *and* challans generated unattended
   on the 1st, per school, once you turn it on (see
   [Automatic Billing](#automatic-billing))
+- **Bank account on the challan** — the 3-copy PSID voucher also prints the
+  school's own deposit details (`Deposit in · bank · A/C No. …`) for parents
+  who would rather transfer; set them on the Bank Management screen, and a
+  school that leaves them blank gets no bank line on the sheet at all
 - **Academic years are per school** — each campus sets its own start and end
   dates (see [Academic Years](#academic-years))
 
