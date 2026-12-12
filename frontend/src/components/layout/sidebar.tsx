@@ -156,6 +156,12 @@ const navItems: NavItem[] = [
   { href: "/transport", label: "Transport", icon: Bus, perm: "view_transport" },
   { href: "/inventory", label: "Inventory", icon: Package, perm: "view_inventory" },
   { href: "/finance", label: "Income & Expenses", icon: Wallet, perm: "view_finance" },
+  // Beside Income & Expenses: the same money workflow, one door further - the
+  // school's accounts and bank book, and the bank name + account number a
+  // parent transfers to (printed on the fee challan). Admin holds view_finance
+  // and manage_finance, so the link opens for it and the pencil on the row
+  // does too.
+  { href: "/bank", label: "Bank Management", icon: Landmark, perm: "view_finance" },
   { href: "/reports", label: "Reports", icon: BarChart3 },
   { href: "/risk-alerts", label: "AI Risk Alerts", icon: AlertTriangle, perm: "view_riskalert" },
   { href: "/ai-assistant", label: "AI Assistant", icon: Sparkles, perm: "use_ai_assistant" },
