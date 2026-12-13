@@ -1,7 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { useMemo, useState } from "react"
+import { useSearchParams } from "next/navigation"
+import { Suspense, useMemo, useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { AlertTriangle, BadgeCheck, CheckCircle2, Eye, FileCheck2, Layers, XCircle } from "lucide-react"
 import { awardSheetsApi, examsApi } from "@/lib/api"
@@ -39,7 +40,12 @@ function AwardSheetsPageInner() {
   const { can } = usePermission()
   const canReview = can("review_awardsheet")
 
-  const [examFilter, setExamFilter] = useState("")
+  // The dashboard links here with ?exam_id= so the queue opens on the exam
+  // the user came from instead of always landing on "All exams".
+  const searchParams = useSearchParams()
+  const examFromUrl = searchParams.get("exam_id") ?? ""
+
+  const [examFilter, setExamFilter] = useState(examFromUrl)
   const [statusFilter, setStatusFilter] = useState("")
 
   const { data: exams } = useQuery({
@@ -288,7 +294,10 @@ function AwardSheetsPageInner() {
 export default function AwardSheetsPage() {
   return (
     <PermissionGate codename="view_awardsheet">
-      <AwardSheetsPageInner />
+      {/* useSearchParams needs a Suspense boundary on static routes */}
+      <Suspense fallback={<Spinner />}>
+        <AwardSheetsPageInner />
+      </Suspense>
     </PermissionGate>
   )
 }

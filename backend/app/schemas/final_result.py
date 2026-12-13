@@ -62,3 +62,59 @@ class FinalResultCalculateRequest(BaseModel):
     class_id: int
     exam_ids: list[int] = Field(min_length=1, description="Tick any number of earlier published exams")
     pass_threshold: float = Field(default=33.0, ge=0, le=100)
+
+
+class ByPaperMark(BaseModel):
+    """One ticked exam's mark for one paper."""
+
+    exam_id: int
+    marks_obtained: float
+    total_marks: float
+    percentage: float
+
+
+class ByPaperSubjectCell(BaseModel):
+    """One paper's marks across the ticked exams, with the student's average."""
+
+    subject_id: int
+    subject_name: str
+    marks: list[ByPaperMark] = Field(default_factory=list)
+    average_marks: float = 0.0
+    average_percentage: float = 0.0
+    exams_included: int = 0
+
+
+class ByPaperRow(BaseModel):
+    """One student's per-paper averages plus their overall average."""
+
+    student_id: int
+    student_no: str | None = None
+    student_name: str
+    section_id: int | None = None
+    section_name: str | None = None
+    average_percentage: float
+    exams_included: int
+    subjects: list[ByPaperSubjectCell] = Field(default_factory=list)
+
+
+class ByPaperExamRef(BaseModel):
+    exam_id: int
+    name: str
+    start_date: date | None = None
+
+
+class ByPaperSubjectRef(BaseModel):
+    subject_id: int
+    subject_name: str
+
+
+class ByPaperResponse(BaseModel):
+    """Read-only per-paper view over the ticked exams (nothing is stored)."""
+
+    class_id: int
+    class_name: str | None = None
+    exam_ids: list[int] = Field(default_factory=list)
+    exams: list[ByPaperExamRef] = Field(default_factory=list)
+    subjects: list[ByPaperSubjectRef] = Field(default_factory=list)
+    students: int = 0
+    rows: list[ByPaperRow] = Field(default_factory=list)

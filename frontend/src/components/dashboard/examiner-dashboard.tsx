@@ -247,7 +247,7 @@ export function ExaminerDashboard() {
                 {data.recent_sheets.map((sheet) => (
                   <Link
                     key={sheet.id}
-                    href={`/award-sheets?sheet=${sheet.id}`}
+                    href={`/award-sheets?exam_id=${sheet.exam_id}`}
                     className="flex items-center justify-between gap-3 p-2 rounded-lg hover:bg-gray-50"
                   >
                     <div className="min-w-0">

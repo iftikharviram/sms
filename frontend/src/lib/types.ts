@@ -577,6 +577,54 @@ export interface FinalResultResponse {
   rows: FinalResultRow[]
 }
 
+export interface ByPaperMark {
+  exam_id: number
+  marks_obtained: number
+  total_marks: number
+  percentage: number
+}
+
+export interface ByPaperSubjectCell {
+  subject_id: number
+  subject_name: string
+  marks: ByPaperMark[]
+  average_marks: number
+  average_percentage: number
+  exams_included: number
+}
+
+export interface ByPaperRow {
+  student_id: number
+  student_no: string | null
+  student_name: string
+  section_id: number | null
+  section_name: string | null
+  average_percentage: number
+  exams_included: number
+  subjects: ByPaperSubjectCell[]
+}
+
+export interface ByPaperExamRef {
+  exam_id: number
+  name: string
+  start_date: string | null
+}
+
+export interface ByPaperSubjectRef {
+  subject_id: number
+  subject_name: string
+}
+
+export interface ByPaperResponse {
+  class_id: number
+  class_name: string | null
+  exam_ids: number[]
+  exams: ByPaperExamRef[]
+  subjects: ByPaperSubjectRef[]
+  students: number
+  rows: ByPaperRow[]
+}
+
 export interface FeeInvoice {
   id: number
   invoice_number: string
@@ -3216,6 +3264,7 @@ export interface ExaminerExamBrief {
 
 export interface ExaminerSheetBrief {
   id: number
+  exam_id: number
   exam_name: string | null
   subject_name: string | null
   section_name: string | null

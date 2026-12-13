@@ -199,6 +199,7 @@ def dashboard(
         "recent_sheets": [
             {
                 "id": s.id,
+                "exam_id": s.exam_id,
                 "exam_name": s.exam.name if s.exam else None,
                 "subject_name": _sheet_subject(s),
                 "section_name": s.section.name if s.section else None,

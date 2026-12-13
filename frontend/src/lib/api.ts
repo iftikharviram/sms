@@ -418,6 +418,10 @@ export const finalResultsApi = {
     api.get("/final-results/", { params: { class_id: classId, ...params } }),
   calculate: (data: { class_id: number; exam_ids: number[]; pass_threshold?: number }) =>
     api.post("/final-results/calculate", data),
+  byPaper: (classId: number, examIds: number[]) =>
+    api.get("/final-results/by-paper", {
+      params: { class_id: classId, exam_ids: examIds.join(",") },
+    }),
   clear: (classId: number) =>
     api.delete("/final-results/", { params: { class_id: classId } }),
 }

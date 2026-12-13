@@ -22,19 +22,25 @@ from fastapi.testclient import TestClient
 from app.core.database import SessionLocal
 from app.main import _ensure_permissions, app
 from app.models.academic_year import AcademicYear
-from app.models.exam import Exam
+from app.models.award_sheet import AwardSheet, AwardSheetMark
+from app.models.exam import Exam, ExamSubject
+from app.models.exam_result import ExamResult
 from app.models.final_result import FinalResult
 from app.models.result import Result
 from app.models.school import School
 from app.models.school_class import SchoolClass
 from app.models.section import Section
 from app.models.student import Student
+from app.models.subject import Subject
 from app.models.user import User
 
 BASE = "/api/v1"
 client = TestClient(app)
 
 TODAY = date.today()
+
+# Subjects created by the per-paper tests; removed with the fixture's exams.
+_paper_subject_ids: list[int] = []
 
 
 def _login(username: str, password: str) -> dict:
@@ -227,6 +233,19 @@ def final_env():
     yield data
 
     db = SessionLocal()
+    # Papers/award sheets the per-paper tests attached to the fixture exams.
+    fixture_exam_ids = data["exam_ids"] + [data["draft_exam_id"]]
+    sheet_ids = [r[0] for r in db.query(AwardSheet.id).filter(AwardSheet.exam_id.in_(fixture_exam_ids)).all()]
+    if sheet_ids:
+        db.query(AwardSheetMark).filter(AwardSheetMark.award_sheet_id.in_(sheet_ids)).delete(synchronize_session=False)
+        db.query(AwardSheet).filter(AwardSheet.id.in_(sheet_ids)).delete(synchronize_session=False)
+    es_ids = [r[0] for r in db.query(ExamSubject.id).filter(ExamSubject.exam_id.in_(fixture_exam_ids)).all()]
+    if es_ids:
+        db.query(ExamResult).filter(ExamResult.exam_subject_id.in_(es_ids)).delete(synchronize_session=False)
+        db.query(ExamSubject).filter(ExamSubject.id.in_(es_ids)).delete(synchronize_session=False)
+    if _paper_subject_ids:
+        db.query(Subject).filter(Subject.id.in_(_paper_subject_ids)).delete(synchronize_session=False)
+        _paper_subject_ids.clear()
     db.query(FinalResult).filter(FinalResult.school_id == data["school_id"]).delete()
     db.query(Result).filter(Result.exam_id.in_(data["exam_ids"] + [data["draft_exam_id"]])).delete()
     db.query(Exam).filter(Exam.id.in_(data["exam_ids"] + [data["draft_exam_id"]])).delete()
@@ -500,3 +519,243 @@ def test_clear_removes_class_final_result(admin, final_env):
         params={"class_id": final_env["class_id"]},
     ).json()
     assert listed["calculated"] == 0 and listed["rows"] == []
+
+
+# --------------------------------------------------------------------------- #
+# per-paper averages across the ticked exams (read-only)
+# --------------------------------------------------------------------------- #
+def _add_papers(env):
+    """Give the fixture exams real papers: Math on all 3 exams, English on 2.
+
+    Math is set out of 100 / 50 / 100 across the three exams on purpose, so a
+    correct per-paper average has to average PERCENTAGES, not raw marks.
+    """
+    db = SessionLocal()
+    tag = uuid.uuid4().hex[:6]
+    math = Subject(name=f"FR Math {tag}", code=f"FRM{tag}", school_id=env["school_id"])
+    english = Subject(name=f"FR English {tag}", code=f"FRE{tag}", school_id=env["school_id"])
+    db.add_all([math, english])
+    db.flush()
+    _paper_subject_ids.extend([math.id, english.id])
+
+    e1, e2, e3 = env["exam_ids"]
+    layout = [
+        (e1, math, 100), (e1, english, 100),
+        (e2, math, 50), (e2, english, 100),
+        (e3, math, 100),
+    ]
+    es_ids = {}
+    for exam_id, subject, total in layout:
+        es = ExamSubject(exam_id=exam_id, subject_id=subject.id,
+                         total_marks=total, pass_marks=int(total * 0.4))
+        db.add(es)
+        db.flush()
+        es_ids[(exam_id, subject.id)] = es.id
+
+    marks = {
+        math.id: {
+            e1: {"ada": 80, "bilal": 70, "chen": 60, "dina": 30},
+            e2: {"ada": 45, "bilal": 40, "chen": 24, "dina": 10},
+            e3: {"ada": 90, "bilal": 60, "chen": 55, "dina": 25},
+        },
+        english.id: {
+            e1: {"ada": 88, "bilal": 72, "chen": 66, "dina": 40},
+            e2: {"ada": 46, "bilal": 38, "chen": 30, "dina": 22},
+        },
+    }
+    for subject_id, per_exam in marks.items():
+        for exam_id, per_student in per_exam.items():
+            for key, mark in per_student.items():
+                db.add(ExamResult(
+                    exam_subject_id=es_ids[(exam_id, subject_id)],
+                    student_id=env["student_ids"][key],
+                    marks_obtained=float(mark),
+                ))
+    db.commit()
+    result = {"math": math.name, "english": english.name,
+              "math_id": math.id, "english_id": english.id}
+    db.close()
+    return result
+
+
+@pytest.fixture(scope="module")
+def papers(final_env):
+    return _add_papers(final_env)
+
+
+@pytest.fixture(scope="module")
+def fr_admin():
+    """Admin login that exists in every environment.
+
+    The file's other tests use the seeded ``schooladmin`` tenant account,
+    which the local dev database does not have; these tests only need a
+    school-linked user who may read final results, so they log in as the
+    seeded superuser instead of erroring on the env gap.
+    """
+    return _login("admin", "admin123")
+
+
+def _by_paper(admin, env, exam_ids=None, class_id=None):
+    ids = env["exam_ids"] if exam_ids is None else exam_ids
+    return client.get(
+        f"{BASE}/final-results/by-paper",
+        headers=admin,
+        params={"class_id": env["class_id"] if class_id is None else class_id,
+                "exam_ids": ",".join(str(i) for i in ids)},
+    )
+
+
+def test_by_paper_averages_each_paper_across_ticked_exams(fr_admin, final_env, papers):
+    response = _by_paper(fr_admin, final_env)
+    assert response.status_code == 200, response.text
+    body = response.json()
+
+    assert body["exam_ids"] == final_env["exam_ids"]
+    assert body["students"] == 4
+    assert [s["subject_name"] for s in body["subjects"]] == [papers["math"], papers["english"]]
+    assert [e["exam_id"] for e in body["exams"]] == final_env["exam_ids"]
+    assert body["class_name"]
+
+    rows = {r["student_id"]: r for r in body["rows"]}
+    ids = final_env["student_ids"]
+
+    def cell(row, subject_name):
+        return next(c for c in row["subjects"] if c["subject_name"] == subject_name)
+
+    # the overall column agrees with the single-exam pipeline's average
+    assert rows[ids["ada"]]["average_percentage"] == 90.0
+    assert rows[ids["ada"]]["exams_included"] == 3
+    assert rows[ids["ada"]]["section_name"] == "A1"
+    assert rows[ids["ada"]]["student_no"].startswith("FR-ada")
+
+    # best overall first
+    assert [r["student_id"] for r in body["rows"]] == [
+        ids["ada"], ids["bilal"], ids["chen"], ids["dina"]
+    ]
+
+    # Math: 3 exams. Percentages averaged (80/90/90 -> 86.67), raw marks kept
+    # per exam with their own totals (the middle paper is out of 50).
+    ada_math = cell(rows[ids["ada"]], papers["math"])
+    assert ada_math["exams_included"] == 3
+    assert [m["exam_id"] for m in ada_math["marks"]] == final_env["exam_ids"]
+    assert [m["total_marks"] for m in ada_math["marks"]] == [100.0, 50.0, 100.0]
+    assert [m["percentage"] for m in ada_math["marks"]] == [80.0, 90.0, 90.0]
+    assert ada_math["average_percentage"] == 86.67   # (80 + 90 + 90) / 3
+    assert ada_math["average_marks"] == 71.67        # (80 + 45 + 90) / 3 - differs on purpose
+
+    assert cell(rows[ids["bilal"]], papers["math"])["average_percentage"] == 70.0   # (70+80+60)/3
+    assert cell(rows[ids["chen"]], papers["math"])["average_percentage"] == 54.33   # (60+48+55)/3
+    assert cell(rows[ids["dina"]], papers["math"])["average_percentage"] == 25.0    # (30+20+25)/3
+
+    # English exists in only 2 exams -> mean of those two, not padded with zeros
+    ada_english = cell(rows[ids["ada"]], papers["english"])
+    assert ada_english["exams_included"] == 2
+    assert len(ada_english["marks"]) == 2
+    assert ada_english["average_percentage"] == 67.0                    # (88 + 46) / 2
+    assert cell(rows[ids["dina"]], papers["english"])["average_percentage"] == 31.0  # (40 + 22) / 2
+
+
+def test_by_paper_writes_nothing(fr_admin, final_env, papers):
+    def stored():
+        return client.get(
+            f"{BASE}/final-results/",
+            headers=fr_admin,
+            params={"class_id": final_env["class_id"]},
+        ).json()
+
+    before = stored()
+    response = _by_paper(fr_admin, final_env)
+    assert response.status_code == 200, response.text
+    assert stored() == before, "the per-paper view must not store anything"
+
+
+def test_by_paper_prefers_verified_award_sheet_marks(fr_admin, final_env, papers):
+    # A verified award sheet for Math/section1 overrules the legacy row.
+    db = SessionLocal()
+    e1 = final_env["exam_ids"][0]
+    es = (db.query(ExamSubject)
+          .filter(ExamSubject.exam_id == e1, ExamSubject.subject_id == papers["math_id"])
+          .one())
+    sheet = AwardSheet(
+        exam_id=e1,
+        exam_subject_id=es.id,
+        class_id=final_env["class_id"],
+        section_id=final_env["section1_id"],
+        school_id=final_env["school_id"],
+        status="verified",
+    )
+    db.add(sheet)
+    db.flush()
+    db.add(AwardSheetMark(
+        award_sheet_id=sheet.id,
+        student_id=final_env["student_ids"]["ada"],
+        marks_obtained=95.0,
+    ))
+    db.commit()
+    db.close()
+
+    response = _by_paper(fr_admin, final_env)
+    assert response.status_code == 200, response.text
+    rows = {r["student_id"]: r for r in response.json()["rows"]}
+    ids = final_env["student_ids"]
+
+    def math_cell(row):
+        return next(c for c in row["subjects"] if c["subject_name"] == papers["math"])
+
+    # Ada: sheet 95 replaces legacy 80 in exam 1 -> (95 + 90 + 90) / 3
+    assert math_cell(rows[ids["ada"]])["marks"][0]["marks_obtained"] == 95.0
+    assert math_cell(rows[ids["ada"]])["average_percentage"] == 91.67
+
+    # Bilal sits in the same section but has no sheet mark -> legacy row stands
+    assert math_cell(rows[ids["bilal"]])["marks"][0]["marks_obtained"] == 70.0
+    assert math_cell(rows[ids["bilal"]])["average_percentage"] == 70.0
+
+
+def test_by_paper_rejects_bad_selections(fr_admin, final_env, papers):
+    draft = _by_paper(fr_admin, final_env, exam_ids=[final_env["draft_exam_id"]])
+    assert draft.status_code == 400
+    assert "not published" in draft.json()["detail"]
+
+    unknown = _by_paper(fr_admin, final_env, exam_ids=[99999999])
+    assert unknown.status_code == 400
+    assert "not found" in unknown.json()["detail"]
+
+    empty = client.get(
+        f"{BASE}/final-results/by-paper",
+        headers=fr_admin,
+        params={"class_id": final_env["class_id"], "exam_ids": ""},
+    )
+    assert empty.status_code == 400
+    assert "at least one" in empty.json()["detail"]
+
+    junk = client.get(
+        f"{BASE}/final-results/by-paper",
+        headers=fr_admin,
+        params={"class_id": final_env["class_id"], "exam_ids": "abc"},
+    )
+    assert junk.status_code == 400
+    assert "comma-separated" in junk.json()["detail"]
+
+    # an exam of another class of the same school
+    other_class_exam = client.get(f"{BASE}/exams/", headers=fr_admin, params={"limit": 200}).json()
+    foreign = next(
+        (e for e in other_class_exam
+         if e["class_id"] != final_env["class_id"] and e["id"] not in final_env["exam_ids"]),
+        None,
+    )
+    if foreign is not None:
+        mixed = _by_paper(fr_admin, final_env, exam_ids=[final_env["exam_ids"][0], foreign["id"]])
+        assert mixed.status_code == 400
+        assert "does not belong" in mixed.json()["detail"]
+
+    wrong_class = _by_paper(fr_admin, final_env, class_id=99999999)
+    assert wrong_class.status_code == 404
+
+
+def test_by_paper_requires_permission_and_stays_in_school(teacher, student_user, fr_admin, final_env, papers):
+    for headers in (teacher, student_user):
+        assert _by_paper(headers, final_env).status_code == 403
+    assert client.get(f"{BASE}/final-results/by-paper").status_code == 401
+
+    # another school's class -> 404, nothing leaks across tenants
+    assert _by_paper(fr_admin, final_env, class_id=final_env["class_b_id"]).status_code == 404
