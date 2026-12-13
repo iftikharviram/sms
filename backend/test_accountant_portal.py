@@ -769,6 +769,28 @@ def main() -> None:
             )
 
         print("\n== 7. cash -> bank transfer (never income) ==")
+        # The ledger is shared with real use: cash drawn down outside the
+        # test (e.g. a large transfer made from the Bank page) can leave it
+        # short of what this section posts. Top it up with ordinary income
+        # the way a cashier would - cleanup removes it again.
+        cash_now = cash_balance()
+        if cash_now < 40000:
+            r = client.get(f"{BASE}/income/categories", headers=accountant)
+            cats = r.json() if r.status_code == 200 else []
+            if cats:
+                r = client.post(
+                    f"{BASE}/income/transactions",
+                    headers=accountant,
+                    json={
+                        "income_category_id": cats[0]["id"],
+                        "income_date": TODAY,
+                        "description": "portal test cash top-up",
+                        "amount": round(50000 - cash_now, 2),
+                        "payment_method": "cash",
+                    },
+                )
+                if r.status_code == 201:
+                    created["income"].append(r.json()["id"])
         cash_before, bank_before = cash_balance(), bank_balance()
         income_before, _ = summary_income_expense()
         r = client.post(
